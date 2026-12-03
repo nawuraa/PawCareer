@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Division;
+use App\Models\StatusHistory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -50,8 +52,28 @@ class DivisionController extends Controller
             $trashedDivision->update([
                 'description' => $validated['description'] ?? null,
             ]);
+
+            StatusHistory::create([
+                'subject_type' => Division::class,
+                'subject_id'   => $trashedDivision->id,
+                'old_status'   => 'deleted',
+                'new_status'   => 'active',
+                'changed_by'   => Auth::id(),
+                'reason'       => 'Divisi "' . $trashedDivision->name . '" dipulihkan',
+                'created_at'   => now(),
+            ]);
         } else {
-            Division::create($validated);
+            $division = Division::create($validated);
+
+            StatusHistory::create([
+                'subject_type' => Division::class,
+                'subject_id'   => $division->id,
+                'old_status'   => null,
+                'new_status'   => 'active',
+                'changed_by'   => Auth::id(),
+                'reason'       => 'Divisi "' . $division->name . '" ditambahkan',
+                'created_at'   => now(),
+            ]);
         }
 
         return redirect()->route('divisions.index')->with('success', 'Divisi berhasil ditambahkan.');
@@ -73,7 +95,18 @@ class DivisionController extends Controller
             'description' => ['nullable', 'string'],
         ]);
 
+        $oldName = $division->name;
         $division->update($validated);
+
+        StatusHistory::create([
+            'subject_type' => Division::class,
+            'subject_id'   => $division->id,
+            'old_status'   => 'active',
+            'new_status'   => 'updated',
+            'changed_by'   => Auth::id(),
+            'reason'       => 'Divisi "' . $oldName . '" diperbarui menjadi "' . $division->name . '"',
+            'created_at'   => now(),
+        ]);
 
         return redirect()->route('divisions.index')->with('success', 'Divisi berhasil diperbarui.');
     }
@@ -88,7 +121,19 @@ class DivisionController extends Controller
             ]);
         }
 
+        $divisionId = $division->id;
+        $divisionName = $division->name;
         $division->delete();
+
+        StatusHistory::create([
+            'subject_type' => Division::class,
+            'subject_id'   => $divisionId,
+            'old_status'   => 'active',
+            'new_status'   => 'deleted',
+            'changed_by'   => Auth::id(),
+            'reason'       => 'Divisi "' . $divisionName . '" dihapus',
+            'created_at'   => now(),
+        ]);
 
         return redirect()->route('divisions.index')->with('success', 'Divisi berhasil dihapus.');
     }

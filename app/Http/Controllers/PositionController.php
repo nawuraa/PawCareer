@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Position;
+use App\Models\StatusHistory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -42,9 +44,19 @@ class PositionController extends Controller
         $divisionId = (int) $request->user()->division_id;
         $validated = $this->validatePosition($request, $divisionId);
 
-        Position::create([
+        $position = Position::create([
             ...$validated,
             'division_id' => $divisionId,
+        ]);
+
+        StatusHistory::create([
+            'subject_type' => Position::class,
+            'subject_id'   => $position->id,
+            'old_status'   => null,
+            'new_status'   => 'active',
+            'changed_by'   => Auth::id(),
+            'reason'       => 'Posisi "' . $position->name . '" ditambahkan',
+            'created_at'   => now(),
         ]);
 
         return redirect()->route('positions.index')->with('success', 'Posisi berhasil ditambahkan.');
@@ -67,9 +79,20 @@ class PositionController extends Controller
         $divisionId = (int) $request->user()->division_id;
         $validated = $this->validatePosition($request, $divisionId, $position);
 
+        $oldName = $position->name;
         $position->update([
             ...$validated,
             'division_id' => $divisionId,
+        ]);
+
+        StatusHistory::create([
+            'subject_type' => Position::class,
+            'subject_id'   => $position->id,
+            'old_status'   => 'active',
+            'new_status'   => 'updated',
+            'changed_by'   => Auth::id(),
+            'reason'       => 'Posisi "' . $oldName . '" diperbarui menjadi "' . $position->name . '"',
+            'created_at'   => now(),
         ]);
 
         return redirect()->route('positions.index')->with('success', 'Posisi berhasil diperbarui.');
@@ -79,7 +102,19 @@ class PositionController extends Controller
     {
         Gate::authorize('delete', $position);
 
+        $positionId = $position->id;
+        $positionName = $position->name;
         $position->delete();
+
+        StatusHistory::create([
+            'subject_type' => Position::class,
+            'subject_id'   => $positionId,
+            'old_status'   => 'active',
+            'new_status'   => 'deleted',
+            'changed_by'   => Auth::id(),
+            'reason'       => 'Posisi "' . $positionName . '" dihapus',
+            'created_at'   => now(),
+        ]);
 
         return redirect()->route('positions.index')->with('success', 'Posisi berhasil dihapus.');
     }

@@ -34,7 +34,7 @@ class AuthController extends Controller
             $seconds = RateLimiter::availableIn($throttleKey);
 
             return back()
-                ->withErrors(['email' => 'Too many login attempts. Try again in '.$seconds.' seconds.'])
+                ->withErrors(['email' => 'Terlalu banyak percobaan masuk. Silakan coba lagi dalam ' . $seconds . ' detik.'])
                 ->onlyInput('email')
                 ->setStatusCode(429);
         }
@@ -43,7 +43,7 @@ class AuthController extends Controller
             RateLimiter::hit($throttleKey, 300);
 
             return back()->withErrors([
-                'email' => 'These credentials do not match our records.',
+                'email' => 'Email atau kata sandi tidak sesuai.',
             ])->onlyInput('email');
         }
 
@@ -59,8 +59,9 @@ class AuthController extends Controller
 
         RateLimiter::clear($throttleKey);
         $request->session()->regenerate();
+        $request->session()->forget('url.intended');
 
-        return redirect()->intended($this->destinationFor($request->user()));
+        return redirect($this->destinationFor($request->user()));
     }
 
     public function logout(Request $request)

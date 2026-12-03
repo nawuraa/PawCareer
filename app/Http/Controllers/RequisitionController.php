@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ApplicationNotification;
 use App\Models\Position;
 use App\Models\Requisition;
+use App\Models\StatusHistory;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
@@ -51,6 +52,16 @@ class RequisitionController extends Controller
         $requisition = Requisition::create($validated);
         $requisition->load('position.division');
 
+        StatusHistory::create([
+            'subject_type' => Requisition::class,
+            'subject_id'   => $requisition->id,
+            'old_status'   => null,
+            'new_status'   => 'submitted',
+            'changed_by'   => Auth::id(),
+            'reason'       => $requisition->reason,
+            'created_at'   => now(),
+        ]);
+
         // Kirim notifikasi terpisah ke semua akun HRD
         $hrdUsers = User::where('role', 'hrd')->get();
         foreach ($hrdUsers as $hrd) {
@@ -67,7 +78,7 @@ class RequisitionController extends Controller
             ]);
         }
 
-        return redirect()->route('requisitions.index')->with('success', 'Requisition submitted for HRD review.');
+        return redirect()->route('requisitions.index')->with('success', 'Pengajuan kebutuhan staf berhasil dikirim untuk ditinjau HRD.');
     }
 
     public function edit(Requisition $requisition): View
@@ -85,7 +96,7 @@ class RequisitionController extends Controller
 
         $requisition->update($this->validateRequisition($request));
 
-        return redirect()->route('requisitions.index')->with('success', 'Requisition updated.');
+        return redirect()->route('requisitions.index')->with('success', 'Pengajuan kebutuhan staf berhasil diperbarui.');
     }
 
     public function destroy(Requisition $requisition): RedirectResponse
@@ -94,7 +105,7 @@ class RequisitionController extends Controller
 
         $requisition->delete();
 
-        return redirect()->route('requisitions.index')->with('success', 'Requisition deleted.');
+        return redirect()->route('requisitions.index')->with('success', 'Pengajuan kebutuhan staf berhasil dihapus.');
     }
 
     private function positionsForCurrentDivision(): Collection

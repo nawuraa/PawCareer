@@ -24,8 +24,7 @@ class InterviewController extends Controller
         Gate::authorize('viewAny', Interview::class);
 
         $interviews = Interview::query()
-            ->where('interviewer_id', Auth::id())
-            ->with(['application.applicant', 'application.jobPosting'])
+            ->with(['application.applicant', 'application.jobPosting', 'interviewer'])
             ->orderBy('scheduled_at')
             ->get();
 
@@ -52,14 +51,14 @@ class InterviewController extends Controller
 
             if (! in_array($lockedApplication->status, ['screening_passed', 'interview'], true)) {
                 throw ValidationException::withMessages([
-                    'application' => 'Only applicants who passed screening can be scheduled for an interview.',
+                    'application' => 'Hanya pelamar yang lolos seleksi administrasi yang dapat dijadwalkan wawancara.',
                 ]);
             }
 
             $interviewer = User::query()->findOrFail($validated['interviewer_id']);
             if ($interviewer->role !== 'hrd') {
                 throw ValidationException::withMessages([
-                    'interviewer_id' => 'The interviewer must be an HRD user.',
+                    'interviewer_id' => 'Pewawancara harus merupakan akun HRD.',
                 ]);
             }
 
@@ -78,7 +77,7 @@ class InterviewController extends Controller
                 'old_status' => null,
                 'new_status' => 'scheduled',
                 'changed_by' => Auth::id(),
-                'reason' => 'Interview scheduled.',
+                'reason' => 'Jadwal wawancara ditetapkan.',
                 'created_at' => now(),
             ]);
 
@@ -88,13 +87,13 @@ class InterviewController extends Controller
                     'old_status' => 'screening_passed',
                     'new_status' => 'interview',
                     'changed_by' => Auth::id(),
-                    'reason' => 'Interview scheduled.',
+                    'reason' => 'Jadwal wawancara ditetapkan.',
                     'created_at' => now(),
                 ]);
             }
 
             $lockedApplication->loadMissing('jobPosting');
-            $formattedDate = $scheduledAt->timezone('Asia/Jakarta')->format('d M Y, H:i');
+            $formattedDate = $scheduledAt->timezone('Asia/Jakarta')->locale('id')->translatedFormat('d M Y, H:i');
 
             ApplicationNotification::create([
                 'user_id' => $lockedApplication->applicant_id,
@@ -105,13 +104,13 @@ class InterviewController extends Controller
                     'job_title' => $lockedApplication->jobPosting->title,
                     'status' => 'interview',
                     'scheduled_at' => $formattedDate,
-                    'message' => "Your interview for {$lockedApplication->jobPosting->title} is scheduled on {$formattedDate} WIB.",
+                    'message' => "Jadwal wawancara Anda untuk posisi {$lockedApplication->jobPosting->title} telah ditetapkan pada {$formattedDate} WIB.",
                 ],
                 'created_at' => now(),
             ]);
         });
 
-        return redirect()->route('hrd.applications.index')->with('success', 'Interview scheduled.');
+        return redirect()->route('hrd.interviews.index')->with('success', 'Jadwal wawancara berhasil disimpan.');
     }
 
     public function evaluate(Request $request, Interview $interview): RedirectResponse
@@ -145,6 +144,6 @@ class InterviewController extends Controller
             ]);
         });
 
-        return redirect()->route('hrd.interviews.index')->with('success', 'Interview evaluation saved.');
+        return redirect()->route('hrd.interviews.index')->with('success', 'Hasil evaluasi wawancara berhasil disimpan.');
     }
 }

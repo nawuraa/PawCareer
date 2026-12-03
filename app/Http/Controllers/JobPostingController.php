@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ApplicationNotification;
 use App\Models\JobPosting;
 use App\Models\Requisition;
+use App\Models\StatusHistory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -59,6 +60,7 @@ class JobPostingController extends Controller
                 return 'already_reviewed';
             }
 
+            $oldStatus = $lockedRequisition->status;
             $positionName = $lockedRequisition->position->name ?? 'Posisi Baru';
 
             if ($decision['action'] === 'reject') {
@@ -67,6 +69,16 @@ class JobPostingController extends Controller
                     'reviewed_by' => Auth::id(),
                     'review_note' => $review['review_note'],
                     'reviewed_at' => now(),
+                ]);
+
+                StatusHistory::create([
+                    'subject_type' => Requisition::class,
+                    'subject_id'   => $lockedRequisition->id,
+                    'old_status'   => $oldStatus,
+                    'new_status'   => 'rejected',
+                    'changed_by'   => Auth::id(),
+                    'reason'       => $review['review_note'],
+                    'created_at'   => now(),
                 ]);
 
                 if ($lockedRequisition->requested_by) {
@@ -98,7 +110,17 @@ class JobPostingController extends Controller
                 'reviewed_at' => now(),
             ]);
 
-            $lockedRequisition->jobPosting()->create([
+            StatusHistory::create([
+                'subject_type' => Requisition::class,
+                'subject_id'   => $lockedRequisition->id,
+                'old_status'   => $oldStatus,
+                'new_status'   => 'approved',
+                'changed_by'   => Auth::id(),
+                'reason'       => $review['review_note'] ?? 'Disetujui oleh HRD',
+                'created_at'   => now(),
+            ]);
+
+            $jobPosting = $lockedRequisition->jobPosting()->create([
                 'created_by' => Auth::id(),
                 'title' => ($review['title'] ?? null) ?: $positionName,
                 'description' => $review['description'],
@@ -106,6 +128,16 @@ class JobPostingController extends Controller
                 'quota' => $lockedRequisition->quantity,
                 'deadline' => $review['deadline'],
                 'status' => 'open',
+            ]);
+
+            StatusHistory::create([
+                'subject_type' => JobPosting::class,
+                'subject_id'   => $jobPosting->id,
+                'old_status'   => null,
+                'new_status'   => 'open',
+                'changed_by'   => Auth::id(),
+                'reason'       => 'Lowongan pekerjaan diterbitkan dari pengajuan #' . $lockedRequisition->id,
+                'created_at'   => now(),
             ]);
 
             if ($lockedRequisition->requested_by) {
@@ -127,10 +159,10 @@ class JobPostingController extends Controller
         });
 
         return match ($result) {
-            'approved' => redirect()->route('job_postings.review')->with('success', 'Requisition approved and job posting published.'),
-            'rejected' => redirect()->route('job_postings.review')->with('success', 'Requisition rejected.'),
-            'posting_exists' => back()->withErrors(['requisition' => 'A job posting already exists for this requisition.']),
-            default => back()->withErrors(['requisition' => 'This requisition has already been reviewed.']),
+            'approved' => redirect()->route('job_postings.review')->with('success', 'Pengajuan disetujui dan lowongan pekerjaan berhasil dipublikasikan.'),
+            'rejected' => redirect()->route('job_postings.review')->with('success', 'Pengajuan kebutuhan staf telah ditolak.'),
+            'posting_exists' => back()->withErrors(['requisition' => 'Lowongan pekerjaan untuk pengajuan ini sudah pernah dibuat.']),
+            default => back()->withErrors(['requisition' => 'Pengajuan ini sudah ditinjau sebelumnya.']),
         };
     }
 
@@ -158,14 +190,25 @@ class JobPostingController extends Controller
         Gate::authorize('update', $jobPosting);
 
         if ($jobPosting->status === 'closed') {
-            return back()->with('error', 'Closed job postings cannot be changed.');
+            return back()->with('error', 'Lowongan yang sudah ditutup tidak dapat diubah.');
         }
 
         if ($request->has('close_job')) {
             $request->validate(['close_job' => ['accepted']]);
+            $oldStatus = $jobPosting->status;
             $jobPosting->update(['status' => 'closed']);
 
-            return redirect()->route('job-postings.index')->with('success', 'Job posting closed.');
+            StatusHistory::create([
+                'subject_type' => JobPosting::class,
+                'subject_id'   => $jobPosting->id,
+                'old_status'   => $oldStatus,
+                'new_status'   => 'closed',
+                'changed_by'   => Auth::id(),
+                'reason'       => 'Lowongan ditutup oleh HRD',
+                'created_at'   => now(),
+            ]);
+
+            return redirect()->route('job-postings.index')->with('success', 'Lowongan pekerjaan berhasil ditutup.');
         }
 
         $validated = $request->validate([
@@ -177,7 +220,7 @@ class JobPostingController extends Controller
 
         $jobPosting->update($validated);
 
-        return redirect()->route('job-postings.index')->with('success', 'Job posting updated.');
+        return redirect()->route('job-postings.index')->with('success', 'Lowongan pekerjaan berhasil diperbarui.');
     }
 
     public function destroy(JobPosting $jobPosting): RedirectResponse
@@ -185,11 +228,11 @@ class JobPostingController extends Controller
         Gate::authorize('delete', $jobPosting);
 
         if ($jobPosting->applications()->exists()) {
-            return back()->with('error', 'Job postings with applicants cannot be deleted; close them instead.');
+            return back()->with('error', 'Lowongan yang sudah memiliki pelamar tidak dapat dihapus; silakan tutup lowongan tersebut.');
         }
 
         $jobPosting->delete();
 
-        return redirect()->route('job-postings.index')->with('success', 'Job posting deleted.');
+        return redirect()->route('job-postings.index')->with('success', 'Lowongan pekerjaan berhasil dihapus.');
     }
 }

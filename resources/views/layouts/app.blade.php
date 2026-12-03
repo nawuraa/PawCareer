@@ -168,7 +168,7 @@
 
                 {{-- Desktop: today's date --}}
                 <span class="hidden lg:inline text-sm" style="color:#536961;">
-                    {{ \Carbon\Carbon::now('Asia/Jakarta')->translatedFormat('l, j F Y') }} &middot; WIB
+                    {{ \Carbon\Carbon::now('Asia/Jakarta')->locale('id')->translatedFormat('l, j F Y') }} &middot; WIB
                 </span>
             </div>
 
