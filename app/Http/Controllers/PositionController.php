@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Division;
 use App\Models\Position;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -12,22 +11,27 @@ use Illuminate\View\View;
 
 class PositionController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         Gate::authorize('viewAny', Position::class);
 
-        $positions = Position::query()->with('division')->orderBy('name')->get();
+        $user = $request->user();
+        $positions = Position::query()
+            ->with('division')
+            ->when($user->role === 'division_manager', fn ($query) => $query->where('division_id', $user->division_id))
+            ->orderBy('name')
+            ->get();
 
         return view('positions.index', compact('positions'));
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
         Gate::authorize('create', Position::class);
 
         return view('positions.form', [
             'position' => new Position(),
-            'divisions' => Division::query()->orderBy('name')->get(),
+            'division' => $request->user()->division,
         ]);
     }
 
@@ -35,19 +39,24 @@ class PositionController extends Controller
     {
         Gate::authorize('create', Position::class);
 
-        $validated = $this->validatePosition($request);
-        Position::create($validated);
+        $divisionId = (int) $request->user()->division_id;
+        $validated = $this->validatePosition($request, $divisionId);
 
-        return redirect()->route('positions.index')->with('success', 'Position created.');
+        Position::create([
+            ...$validated,
+            'division_id' => $divisionId,
+        ]);
+
+        return redirect()->route('positions.index')->with('success', 'Posisi berhasil ditambahkan.');
     }
 
-    public function edit(Position $position): View
+    public function edit(Request $request, Position $position): View
     {
         Gate::authorize('update', $position);
 
         return view('positions.form', [
             'position' => $position,
-            'divisions' => Division::query()->orderBy('name')->get(),
+            'division' => $request->user()->division,
         ]);
     }
 
@@ -55,9 +64,15 @@ class PositionController extends Controller
     {
         Gate::authorize('update', $position);
 
-        $position->update($this->validatePosition($request, $position));
+        $divisionId = (int) $request->user()->division_id;
+        $validated = $this->validatePosition($request, $divisionId, $position);
 
-        return redirect()->route('positions.index')->with('success', 'Position updated.');
+        $position->update([
+            ...$validated,
+            'division_id' => $divisionId,
+        ]);
+
+        return redirect()->route('positions.index')->with('success', 'Posisi berhasil diperbarui.');
     }
 
     public function destroy(Position $position): RedirectResponse
@@ -66,31 +81,24 @@ class PositionController extends Controller
 
         $position->delete();
 
-        return redirect()->route('positions.index')->with('success', 'Position deleted.');
+        return redirect()->route('positions.index')->with('success', 'Posisi berhasil dihapus.');
     }
 
     /**
-     * @return array{division_id: int, name: string, description: ?string}
+     * @return array{name: string, description: ?string}
      */
-    private function validatePosition(Request $request, ?Position $position = null): array
+    private function validatePosition(Request $request, int $divisionId, ?Position $position = null): array
     {
-        $validated = $request->validate([
-            'division_id' => [
-                'required',
-                'integer',
-                Rule::exists('divisions', 'id')->whereNull('deleted_at'),
-            ],
+        return $request->validate([
             'name' => [
                 'required',
                 'string',
                 'max:100',
                 Rule::unique('positions', 'name')
-                    ->where(fn ($query) => $query->where('division_id', $request->input('division_id')))
+                    ->where(fn ($query) => $query->where('division_id', $divisionId))
                     ->ignore($position),
             ],
             'description' => ['nullable', 'string'],
         ]);
-
-        return $validated;
     }
 }

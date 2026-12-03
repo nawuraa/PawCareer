@@ -32,13 +32,29 @@ class DivisionController extends Controller
         Gate::authorize('create', Division::class);
 
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:100', Rule::unique('divisions', 'name')],
+            'name' => [
+                'required',
+                'string',
+                'max:100',
+                Rule::unique('divisions', 'name')->whereNull('deleted_at'),
+            ],
             'description' => ['nullable', 'string'],
         ]);
 
-        Division::create($validated);
+        $trashedDivision = Division::onlyTrashed()
+            ->where('name', $validated['name'])
+            ->first();
 
-        return redirect()->route('divisions.index')->with('success', 'Division created.');
+        if ($trashedDivision) {
+            $trashedDivision->restore();
+            $trashedDivision->update([
+                'description' => $validated['description'] ?? null,
+            ]);
+        } else {
+            Division::create($validated);
+        }
+
+        return redirect()->route('divisions.index')->with('success', 'Divisi berhasil ditambahkan.');
     }
 
     public function edit(Division $division): View
@@ -59,7 +75,7 @@ class DivisionController extends Controller
 
         $division->update($validated);
 
-        return redirect()->route('divisions.index')->with('success', 'Division updated.');
+        return redirect()->route('divisions.index')->with('success', 'Divisi berhasil diperbarui.');
     }
 
     public function destroy(Division $division): RedirectResponse
@@ -68,12 +84,12 @@ class DivisionController extends Controller
 
         if ($division->users()->exists() || $division->positions()->exists()) {
             return back()->withErrors([
-                'division' => 'A division with assigned users or active positions cannot be deleted.',
+                'division' => 'Divisi yang masih memiliki pengguna atau posisi aktif tidak dapat dihapus.',
             ]);
         }
 
         $division->delete();
 
-        return redirect()->route('divisions.index')->with('success', 'Division deleted.');
+        return redirect()->route('divisions.index')->with('success', 'Divisi berhasil dihapus.');
     }
 }
