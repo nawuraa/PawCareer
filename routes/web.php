@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\ApplicantJobPostingController;
 use App\Http\Controllers\ApplicantNotificationController;
 use App\Http\Controllers\DashboardController;
@@ -43,6 +44,11 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->name('login.post');
     Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+
+    Route::get('/forgot-password', [PasswordResetController::class, 'showLinkRequestForm'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
 });
 
 Route::middleware(['auth', 'prevent-back-history'])->group(function () {
@@ -115,6 +121,7 @@ Route::middleware(['auth', 'prevent-back-history'])->group(function () {
         Route::get('/applications', [ApplicationController::class, 'index'])->name('applications.index');
         Route::get('/profile', [ApplicantProfileController::class, 'edit'])->name('applicant.profile.edit');
         Route::put('/profile', [ApplicantProfileController::class, 'update'])->name('applicant.profile.update');
+        Route::put('/profile/password', [ApplicantProfileController::class, 'updatePassword'])->name('applicant.profile.password.update');
         Route::get('/notifications', [ApplicantNotificationController::class, 'index'])->name('applicant.notifications.index');
         Route::patch('/notifications/{notification}/read', [ApplicantNotificationController::class, 'markAsRead'])->name('applicant.notifications.read');
         Route::post('/notifications/read-all', [ApplicantNotificationController::class, 'markAllAsRead'])->name('applicant.notifications.read_all');

@@ -26,7 +26,10 @@
         </div>
 
         <div class="field">
-            <label for="password">Kata sandi</label>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.35rem;">
+                <label for="password" style="margin-bottom:0;">Kata sandi</label>
+                <a href="{{ route('password.request') }}" style="font-size:0.78rem; font-weight:600; color:#06614B; text-decoration:none;">Lupa kata sandi?</a>
+            </div>
             <div style="position:relative;">
                 <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required style="padding-right:2.75rem;">
                 <button type="button"
