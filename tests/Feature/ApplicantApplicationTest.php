@@ -36,7 +36,7 @@ class ApplicantApplicationTest extends TestCase
             ->assertSee('Veterinarian');
         $this->get(route('applicant.jobs.show', $posting))
             ->assertOk()
-            ->assertSee('Submit application');
+            ->assertSee('Kirim Lamaran');
 
         $this->post(route('applications.store', $posting), [
             'cv' => UploadedFile::fake()->create('resume.pdf', 100, 'application/pdf'),
@@ -72,7 +72,7 @@ class ApplicantApplicationTest extends TestCase
         $this->get(route('applications.index'))
             ->assertOk()
             ->assertSee('Veterinarian')
-            ->assertSee('Download my CV');
+            ->assertSee('Unduh CV Saya');
         $this->get(route('applications.cv', $application))->assertOk();
     }
 

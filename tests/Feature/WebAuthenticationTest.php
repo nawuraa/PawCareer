@@ -18,7 +18,7 @@ class WebAuthenticationTest extends TestCase
 
         $this->get(route('login'))
             ->assertOk()
-            ->assertSee('Sign in to PawCareer')
+            ->assertSee('Masuk ke PawCareer')
             ->assertSee(route('login.post'))
             ->assertSee(route('register'));
     }

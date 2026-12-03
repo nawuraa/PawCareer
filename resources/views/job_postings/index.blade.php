@@ -33,7 +33,7 @@
                     <tr class="border-b border-[#E3DDD1] bg-[#FAF6EE]">
                         <th class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#536961]">Lowongan & Divisi</th>
                         <th class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#536961]">Kuota</th>
-                        <th class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#536961]">Deadline</th>
+                        <th class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#536961]">Batas Waktu</th>
                         <th class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#536961]">Status</th>
                         <th class="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#536961] text-right">Aksi</th>
                     </tr>
@@ -61,7 +61,7 @@
                             {{-- Deadline --}}
                             <td class="px-5 py-4">
                                 @if ($job->deadline)
-                                    <p class="font-medium text-[#0E271F]">{{ $job->deadline->format('d M Y') }}</p>
+                                    <p class="font-medium text-[#0E271F]">{{ $job->deadline->translatedFormat('d M Y') }}</p>
                                     @if ($job->deadline < now() && $job->status === 'open')
                                         <span class="inline-flex items-center gap-1 rounded-full bg-[#FFE2DD] px-2 py-0.5 text-xs font-semibold text-[#B32322] mt-1">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>

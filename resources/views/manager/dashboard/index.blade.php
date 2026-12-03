@@ -104,7 +104,7 @@
                                 </p>
                                 <p class="text-xs text-[#536961] mt-0.5">
                                     Oleh {{ $req->requested_by === auth()->id() ? 'Anda' : ($req->requester->name ?? 'Manajer') }}
-                                    · {{ $req->created_at->format('d M Y') }}
+                                    · {{ $req->created_at->translatedFormat('d M Y') }}
                                 </p>
                             </div>
                         </div>

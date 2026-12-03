@@ -35,7 +35,7 @@
             @php
                 $segments = [
                     ['key' => 'submitted',        'label' => 'Dikirim',                   'color' => '#225984', 'count' => $statusCounts['submitted'] ?? 0],
-                    ['key' => 'screening_passed', 'label' => 'Direview',                  'color' => '#00655C', 'count' => $statusCounts['screening_passed'] ?? 0],
+                    ['key' => 'screening_passed', 'label' => 'Ditinjau',                  'color' => '#00655C', 'count' => $statusCounts['screening_passed'] ?? 0],
                     ['key' => 'screening_failed', 'label' => 'Ditolak (Berkas)',          'color' => '#B2354A', 'count' => $statusCounts['screening_failed'] ?? 0],
                     ['key' => 'interview',        'label' => 'Wawancara',                 'color' => '#915200', 'count' => $statusCounts['interview'] ?? 0],
                     ['key' => 'accepted',         'label' => 'Diterima',                  'color' => '#00682A', 'count' => $statusCounts['accepted'] ?? 0],

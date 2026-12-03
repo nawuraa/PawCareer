@@ -140,7 +140,7 @@
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-[#FAF6EE] border-b border-[#E3DDD1] text-[11px] font-semibold text-[#536961] uppercase tracking-wider">
-                        <th class="py-3.5 px-6 w-14">No</th>
+                        <th class="py-3.5 px-6 w-14">Nomor</th>
                         <th class="py-3.5 px-6">Divisi</th>
                         <th class="py-3.5 px-6">Nama Posisi</th>
                         <th class="py-3.5 px-6">Deskripsi</th>

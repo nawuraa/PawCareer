@@ -10,7 +10,7 @@
         $quotaPct = min(100, round(($activeCount / 3) * 100));
         $statusMap = [
             'submitted'        => ['label' => 'Dikirim',                  'text' => '#225984', 'bg' => '#DBEEFE', 'step' => 1, 'failed' => false],
-            'screening_passed' => ['label' => 'Direview',                 'text' => '#00655C', 'bg' => '#CBF1EB', 'step' => 2, 'failed' => false],
+            'screening_passed' => ['label' => 'Ditinjau',                 'text' => '#00655C', 'bg' => '#CBF1EB', 'step' => 2, 'failed' => false],
             'interview'        => ['label' => 'Wawancara',                'text' => '#915200', 'bg' => '#FFECC9', 'step' => 3, 'failed' => false],
             'accepted'         => ['label' => 'Diterima',                 'text' => '#00682A', 'bg' => '#CCF4D3', 'step' => 4, 'failed' => false],
             'screening_failed' => ['label' => 'Ditolak (Berkas)',         'text' => '#B2354A', 'bg' => '#FFE2E4', 'step' => 2, 'failed' => true],

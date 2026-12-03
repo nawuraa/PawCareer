@@ -97,7 +97,7 @@
                                 <rect x="4" y="3" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/>
                                 <path d="M7.5 8h5M7.5 11.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                             </svg>
-                            <span>Review Pengajuan</span>
+                            <span>Tinjauan Pengajuan</span>
                         </span>
                         @if($hrdPendingReqCount > 0)
                             <span class="min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0" style="background:#F09A53; color:#341A09;">

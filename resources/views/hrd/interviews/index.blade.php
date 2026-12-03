@@ -55,7 +55,7 @@
                             $days = ['Sun'=>'Min','Mon'=>'Sen','Tue'=>'Sel','Wed'=>'Rab','Thu'=>'Kam','Fri'=>'Jum','Sat'=>'Sab'];
                             $dayEn = $scheduledAt->format('D');
                             $dayId = $days[$dayEn] ?? $dayEn;
-                            $formattedSchedule = $dayId . ', ' . $scheduledAt->format('j M Y') . ' · ' . $scheduledAt->format('H.i') . ' WIB';
+                            $formattedSchedule = $dayId . ', ' . $scheduledAt->translatedFormat('j M Y') . ' · ' . $scheduledAt->format('H.i') . ' WIB';
 
                             $statusMap = [
                                 'scheduled'  => ['label' => 'Terjadwal', 'text' => '#915200', 'bg' => '#FFECC9'],

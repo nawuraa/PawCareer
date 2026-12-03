@@ -24,7 +24,7 @@ class HiringDecisionTest extends TestCase
         $this->actingAs($hrd)
             ->get(route('hrd.applications.index'))
             ->assertOk()
-            ->assertSee('Record final decision');
+            ->assertSee('Simpan Keputusan');
 
         $this->post(route('hrd.applications.hiring-decision.store', $application), [
             'result' => 'accepted',
@@ -48,14 +48,14 @@ class HiringDecisionTest extends TestCase
             'old_status' => 'interview',
             'new_status' => 'accepted',
             'changed_by' => $hrd->id,
-            'reason' => 'Final hiring decision recorded.',
+            'reason' => 'Keputusan akhir penerimaan dicatat.',
         ]);
 
         $this->actingAs($applicant)
             ->get(route('applications.index'))
             ->assertOk()
-            ->assertSee('Final outcome: Accepted')
-            ->assertSee(now()->addDays(14)->format('d-m-Y'))
+            ->assertSee('Hasil: Diterima')
+            ->assertSee(now()->addDays(14)->translatedFormat('d M Y'))
             ->assertDontSee('Offer approved by clinic leadership.');
     }
 

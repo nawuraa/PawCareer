@@ -54,7 +54,7 @@
                             @else
                                 <p class="font-medium text-[#0E271F]">{{ data_get($req, 'requester.name', 'Manajer') }}</p>
                             @endif
-                            <p class="text-xs text-[#536961] mt-0.5">{{ optional($req->created_at)->format('d M Y') }}</p>
+                            <p class="text-xs text-[#536961] mt-0.5">{{ optional($req->created_at)->translatedFormat('d M Y') }}</p>
                         </td>
 
                         <td class="py-4 px-6">

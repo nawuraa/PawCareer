@@ -69,7 +69,7 @@ class DashboardController extends Controller
 
         $funnel = [
             'Dikirim'   => Application::where('status', 'submitted')->count(),
-            'Direview'  => Application::where('status', 'screening_passed')->count(),
+            'Ditinjau'  => Application::where('status', 'screening_passed')->count(),
             'Wawancara' => Application::where('status', 'interview')->count(),
             'Diterima'  => Application::where('status', 'accepted')->count(),
         ];

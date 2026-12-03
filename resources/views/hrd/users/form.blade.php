@@ -81,7 +81,7 @@
 
             <div>
                 <label for="email" class="block text-xs font-semibold text-[#0E271F] mb-2">
-                    Email <span class="text-[#D33B36]">*</span>
+                    Alamat email <span class="text-[#D33B36]">*</span>
                 </label>
                 <input id="email"
                        name="email"

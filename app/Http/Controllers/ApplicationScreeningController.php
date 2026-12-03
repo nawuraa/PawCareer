@@ -29,7 +29,7 @@ class ApplicationScreeningController extends Controller
 
             if ($lockedApplication->status !== 'submitted') {
                 throw ValidationException::withMessages([
-                    'status' => 'Only submitted applications can receive a screening decision.',
+                    'status' => 'Keputusan seleksi hanya dapat diberikan pada lamaran yang berstatus dikirim.',
                 ]);
             }
 
@@ -55,14 +55,14 @@ class ApplicationScreeningController extends Controller
                     'job_title' => $lockedApplication->jobPosting->title,
                     'status' => $validated['status'],
                     'message' => $passed
-                        ? "Congratulations! You passed the screening stage for {$lockedApplication->jobPosting->title}."
-                        : "Your application for {$lockedApplication->jobPosting->title} did not pass the screening stage.",
+                        ? "Selamat! Anda lolos tahap seleksi berkas untuk posisi {$lockedApplication->jobPosting->title}."
+                        : "Lamaran Anda untuk posisi {$lockedApplication->jobPosting->title} tidak lolos tahap seleksi berkas.",
                     'reason' => $validated['reason'],
                 ],
                 'created_at' => now(),
             ]);
         });
 
-        return redirect()->route('hrd.applications.index')->with('success', 'Application screening decision recorded.');
+        return redirect()->route('hrd.applications.index')->with('success', 'Keputusan seleksi lamaran berhasil dicatat.');
     }
 }

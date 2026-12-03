@@ -23,8 +23,8 @@ class ApplicationScreeningTest extends TestCase
         $this->actingAs($hrd)
             ->get(route('hrd.applications.index'))
             ->assertOk()
-            ->assertSee('Save screening decision')
-            ->assertSee('Download CV');
+            ->assertSee('Simpan')
+            ->assertSee('Unduh CV');
 
         $this->put(route('hrd.applications.screening.update', $application), [
             'status' => 'screening_passed',
@@ -47,7 +47,7 @@ class ApplicationScreeningTest extends TestCase
         $this->actingAs($applicant)
             ->get(route('applications.index'))
             ->assertOk()
-            ->assertSee('Screening Passed')
+            ->assertSee('Ditinjau')
             ->assertSee('The applicant meets the clinical experience requirements.');
     }
 

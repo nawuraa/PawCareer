@@ -31,7 +31,7 @@ class HiringDecisionController extends Controller
 
             if ($lockedApplication->status !== 'interview') {
                 throw ValidationException::withMessages([
-                    'application' => 'A final decision can only be recorded after the interview stage.',
+                    'application' => 'Keputusan akhir hanya dapat dicatat setelah tahap wawancara.',
                 ]);
             }
 
@@ -44,13 +44,13 @@ class HiringDecisionController extends Controller
 
             if (! $hasCompletedInterview || $hasPendingInterview) {
                 throw ValidationException::withMessages([
-                    'application' => 'Complete all scheduled interviews before recording a final decision.',
+                    'application' => 'Selesaikan semua wawancara terjadwal sebelum mencatat keputusan akhir.',
                 ]);
             }
 
             if ($lockedApplication->hiringDecision()->exists()) {
                 throw ValidationException::withMessages([
-                    'application' => 'A final hiring decision has already been recorded.',
+                    'application' => 'Keputusan akhir untuk lamaran ini sudah pernah dicatat.',
                 ]);
             }
 
@@ -70,7 +70,7 @@ class HiringDecisionController extends Controller
                 'old_status' => $oldStatus,
                 'new_status' => $result,
                 'changed_by' => Auth::id(),
-                'reason' => 'Final hiring decision recorded.',
+                'reason' => 'Keputusan akhir penerimaan dicatat.',
                 'created_at' => now(),
             ]);
 
@@ -87,8 +87,8 @@ class HiringDecisionController extends Controller
                     'status' => $result,
                     'start_date' => $accepted ? $validated['start_date'] : null,
                     'message' => $accepted
-                        ? "Congratulations! You have been accepted for {$lockedApplication->jobPosting->title}."
-                        : "Thank you for applying. Your application for {$lockedApplication->jobPosting->title} was not selected.",
+                        ? "Selamat! Anda diterima untuk posisi {$lockedApplication->jobPosting->title}."
+                        : "Terima kasih telah melamar. Lamaran Anda untuk posisi {$lockedApplication->jobPosting->title} belum terpilih.",
                     'note' => $validated['note'],
                 ],
                 'created_at' => now(),
@@ -122,6 +122,6 @@ class HiringDecisionController extends Controller
             }
         });
 
-        return redirect()->route('hrd.applications.index')->with('success', 'Final hiring decision recorded.');
+        return redirect()->route('hrd.applications.index')->with('success', 'Keputusan akhir penerimaan berhasil dicatat.');
     }
 }

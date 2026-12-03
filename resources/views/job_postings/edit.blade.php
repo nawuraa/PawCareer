@@ -74,13 +74,13 @@
 
             <div>
                 <label for="deadline" class="block text-sm font-semibold text-[#0E271F] mb-1.5">
-                    Batas Waktu Lamaran (Deadline) <span class="text-[#D33B36]">*</span>
+                    Batas Waktu Lamaran <span class="text-[#D33B36]">*</span>
                 </label>
                 <input type="date" id="deadline" name="deadline"
                        min="{{ now()->toDateString() }}"
                        value="{{ old('deadline', optional($jobPosting->deadline)->format('Y-m-d')) }}" required
                        class="w-full px-4 py-2.5 rounded-xl border border-[#DDD7C9] bg-[#FFFDFA] text-sm text-[#0E271F] focus:outline-none focus:ring-2 focus:ring-[#06614B]/20 focus:border-[#06614B] transition">
-                <p class="mt-1.5 text-xs text-[#536961]">Deadline berlaku sampai akhir hari (23.59 WIB).</p>
+                <p class="mt-1.5 text-xs text-[#536961]">Batas waktu berlaku sampai akhir hari (23.59 WIB).</p>
             </div>
         </div>
 

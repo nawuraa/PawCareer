@@ -8,7 +8,7 @@
     {{-- Header --}}
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-            <p class="text-[11px] font-bold uppercase tracking-widest text-[#06614B] mb-1">HRD · AUDIT TRAIL</p>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#06614B] mb-1">HRD · RIWAYAT AUDIT</p>
             <h1 class="font-display text-3xl sm:text-[34px] font-bold text-[#0E271F] leading-tight">Riwayat status</h1>
             <p class="mt-1 text-sm text-[#536961]">Semua perubahan status lamaran, pengajuan, lowongan, dan wawancara tercatat otomatis dan tidak dapat diubah.</p>
         </div>
@@ -29,7 +29,7 @@
         ];
         $statusLabels = [
             'submitted'        => 'Dikirim',
-            'screening_passed' => 'Direview',
+            'screening_passed' => 'Ditinjau',
             'screening_failed' => 'Ditolak (Berkas)',
             'failed'           => 'Ditolak (Berkas)',
             'interview'        => 'Wawancara',
@@ -40,6 +40,8 @@
             'completed'        => 'Selesai',
             'open'             => 'Dibuka',
             'closed'           => 'Ditutup',
+            'updated'          => 'Diperbarui',
+            'active'           => 'Aktif',
             'Diajukan'         => 'Diajukan',
             'Disetujui'        => 'Disetujui',
             'Ditolak'          => 'Ditolak',
@@ -136,7 +138,7 @@
     {{-- Footer Audit Banner --}}
     <div class="rounded-2xl border border-[#06614B]/20 bg-[#D2F0E4]/50 px-5 py-3.5 flex items-center gap-3 text-xs text-[#06614B]">
         <i class="ph ph-info text-base shrink-0"></i>
-        <span>Catatan perubahan bersifat append-only (hanya tambah) untuk kebutuhan audit rekrutmen Klinik Hewan Sahabat Satwa.</span>
+        <span>Catatan perubahan hanya dapat ditambahkan dan tidak dapat dihapus untuk kebutuhan audit rekrutmen Klinik Hewan Sahabat Satwa.</span>
     </div>
 
 </div>

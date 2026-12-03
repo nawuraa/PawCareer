@@ -47,7 +47,7 @@ class ApiAuthTest extends TestCase
             ->postJson('/api/v1/logout');
 
         $response->assertStatus(200)
-            ->assertJsonPath('message', 'Logged out successfully.');
+            ->assertJsonPath('message', 'Berhasil keluar.');
 
         $this->assertSame(0, $user->fresh()->tokens()->count());
     }

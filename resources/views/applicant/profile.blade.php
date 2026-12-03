@@ -58,7 +58,7 @@
                                    class="w-full px-3.5 py-2.5 text-sm text-[#536961] bg-[#FAF6EE] border border-[#E3DDD1] rounded-xl cursor-not-allowed">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-[#536961] mb-1.5">Email</label>
+                            <label class="block text-xs font-semibold text-[#536961] mb-1.5">Alamat email</label>
                             <input type="email" value="{{ auth()->user()->email }}" disabled
                                    class="w-full px-3.5 py-2.5 text-sm text-[#536961] bg-[#FAF6EE] border border-[#E3DDD1] rounded-xl cursor-not-allowed">
                         </div>

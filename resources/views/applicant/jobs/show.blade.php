@@ -123,7 +123,7 @@
                 <h3 class="text-sm font-bold text-[#0E271F] mb-4 uppercase tracking-wide">Ringkasan</h3>
                 <dl class="space-y-3 text-sm">
                     <div>
-                        <dt class="text-xs text-[#536961] uppercase tracking-wide font-semibold mb-0.5">Deadline</dt>
+                        <dt class="text-xs text-[#536961] uppercase tracking-wide font-semibold mb-0.5">Batas Waktu Lamaran</dt>
                         <dd class="text-[#0E271F] font-medium">{{ $jobPosting->deadline->timezone('Asia/Jakarta')->isoFormat('D MMMM YYYY') }}</dd>
                     </div>
                     <div class="border-t border-[#E3DDD1] pt-3">
@@ -157,11 +157,11 @@
             @else
                 <div id="form-apply" class="bg-[#FFFDFA] rounded-2xl border border-[#E3DDD1] p-6 shadow-sm">
                     <h3 class="text-sm font-bold text-[#0E271F] mb-1 uppercase tracking-wide">Kirim Lamaran</h3>
-                    <p class="text-xs text-[#536961] mb-4">Upload CV dalam format PDF. Maks. 2 MB.</p>
+                    <p class="text-xs text-[#536961] mb-4">Unggah CV dalam format PDF. Maks. 2 MB.</p>
                     <form action="{{ route('applications.store', $jobPosting) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                         @csrf
                         <div>
-                            <label for="cv" class="block text-xs font-semibold text-[#0E271F] mb-1.5 uppercase tracking-wide">File CV <span class="text-[#D33B36]">*</span></label>
+                            <label for="cv" class="block text-xs font-semibold text-[#0E271F] mb-1.5 uppercase tracking-wide">Berkas CV <span class="text-[#D33B36]">*</span></label>
                             <label for="cv"
                                    class="flex flex-col items-center justify-center w-full h-28 rounded-xl border-2 border-dashed border-[#E3DDD1] bg-white hover:border-[#06614B] hover:bg-[#D2F0E4]/30 transition-colors cursor-pointer text-center px-3 group">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-[#536961] group-hover:text-[#06614B] mb-1.5 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">

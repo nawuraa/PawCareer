@@ -32,7 +32,7 @@
     @php
         $statusMap = [
             'submitted'        => ['label' => 'Dikirim',                  'text' => '#225984', 'bg' => '#DBEEFE'],
-            'screening_passed' => ['label' => 'Direview',                 'text' => '#00655C', 'bg' => '#CBF1EB'],
+            'screening_passed' => ['label' => 'Ditinjau',                 'text' => '#00655C', 'bg' => '#CBF1EB'],
             'interview'        => ['label' => 'Wawancara',                'text' => '#915200', 'bg' => '#FFECC9'],
             'accepted'         => ['label' => 'Diterima',                 'text' => '#00682A', 'bg' => '#CCF4D3'],
             'screening_failed' => ['label' => 'Ditolak (Berkas)',         'text' => '#B2354A', 'bg' => '#FFE2E4'],
@@ -96,7 +96,7 @@
                             @forelse ($application->interviews as $interview)
                                 <div class="rounded-xl border border-[#E1A035]/30 bg-[#FFECC9] px-3.5 py-2.5 mb-2 text-xs text-[#915200]">
                                     <p class="font-bold">{{ $interview->scheduled_at->timezone('Asia/Jakarta')->translatedFormat('D, j M Y · H.i') }} WIB</p>
-                                    <p class="mt-0.5">Status: {{ ucfirst($interview->status) }}</p>
+                                    <p class="mt-0.5">Status: {{ ['scheduled' => 'Terjadwal', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan'][$interview->status] ?? ucfirst($interview->status) }}</p>
                                 </div>
                             @empty
                                 <p class="text-xs text-[#536961]">Belum ada jadwal wawancara.</p>
@@ -135,7 +135,7 @@
                                                 {{ $statusMap[$history->new_status]['label'] ?? str($history->new_status)->replace('_', ' ')->title() }}
                                             </span>
                                             <span class="text-[#536961]">
-                                                · {{ $history->created_at->timezone('Asia/Jakarta')->format('d M Y, H.i') }} WIB
+                                                · {{ $history->created_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H.i') }} WIB
                                             </span>
                                             @if ($history->reason)
                                                 <p class="text-[#536961] mt-0.5">{{ $history->reason }}</p>

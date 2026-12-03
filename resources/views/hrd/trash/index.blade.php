@@ -7,7 +7,7 @@
     <div class="mb-8">
         <p class="text-xs font-semibold uppercase tracking-widest text-[#06614B] mb-1">PENGELOLAAN · HRD</p>
         <h1 class="font-display text-3xl font-bold text-[#0E271F]">Tempat Sampah</h1>
-        <p class="mt-1 text-sm text-[#536961]">Daftar pengajuan dan lowongan yang telah dihapus sementara (soft delete).</p>
+        <p class="mt-1 text-sm text-[#536961]">Daftar pengajuan dan lowongan yang telah dihapus sementara.</p>
     </div>
 
     <div class="space-y-6">

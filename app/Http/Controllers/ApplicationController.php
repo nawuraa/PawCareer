@@ -64,7 +64,7 @@ class ApplicationController extends Controller
             $profile = $user->applicantProfile()->first();
             if (! $profile || blank($profile->phone) || blank($profile->education)) {
                 throw ValidationException::withMessages([
-                    'profile' => 'Complete your phone number and education before applying.',
+                    'profile' => 'Lengkapi nomor telepon dan pendidikan Anda sebelum melamar.',
                 ]);
             }
 
@@ -78,7 +78,7 @@ class ApplicationController extends Controller
                 ->where('job_posting_id', $posting->id)
                 ->exists()) {
                 throw ValidationException::withMessages([
-                    'application' => 'You have already applied for this job posting.',
+                    'application' => 'Anda sudah melamar lowongan ini.',
                 ]);
             }
 
@@ -89,7 +89,7 @@ class ApplicationController extends Controller
 
             if ($activeCount >= 3) {
                 throw ValidationException::withMessages([
-                    'application_limit' => 'You can have no more than three active applications at a time.',
+                    'application_limit' => 'Anda hanya dapat memiliki maksimal tiga lamaran aktif pada satu waktu.',
                 ]);
             }
 
@@ -99,7 +99,7 @@ class ApplicationController extends Controller
             $path = $file->storeAs("applications/{$user->id}", $originalName, $originalName = 'local');
             // $path = $validated['cv']->store("applications/{$user->id}", 'local');
             if ($path === false) {
-                throw new \RuntimeException('The CV could not be stored.');
+                throw new \RuntimeException('Berkas CV tidak dapat disimpan.');
             }
 
             $application = Application::create([
@@ -114,7 +114,7 @@ class ApplicationController extends Controller
                 'old_status' => null,
                 'new_status' => 'submitted',
                 'changed_by' => $user->id,
-                'reason' => 'Application submitted.',
+                'reason' => 'Lamaran dikirim.',
                 'created_at' => now(),
             ]);
 
@@ -125,7 +125,7 @@ class ApplicationController extends Controller
                     'application_id' => $application->id,
                     'job_title' => $posting->title,
                     'status' => 'submitted',
-                    'message' => "Your application for {$posting->title} has been submitted.",
+                    'message' => "Lamaran Anda untuk {$posting->title} telah dikirim.",
                 ],
                 'created_at' => now(),
             ]);
@@ -147,7 +147,7 @@ class ApplicationController extends Controller
             }
         });
 
-        return redirect()->route('applications.index')->with('success', 'Your application was submitted.');
+        return redirect()->route('applications.index')->with('success', 'Lamaran Anda berhasil dikirim.');
     }
 
     public function downloadCv(Application $application): StreamedResponse

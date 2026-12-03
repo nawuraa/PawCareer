@@ -9,7 +9,7 @@
     <div class="mb-8">
         <p class="text-xs font-bold tracking-widest uppercase text-[#06614B] mb-2">PORTAL PELAMAR</p>
         <h1 class="text-3xl font-bold text-[#0E271F]" style="font-family: 'Bricolage Grotesque', sans-serif;">Cari Lowongan</h1>
-        <p class="mt-2 text-[#536961]">Temukan posisi yang sesuai. Deadline ditampilkan dalam waktu WIB.</p>
+        <p class="mt-2 text-[#536961]">Temukan posisi yang sesuai. Batas waktu ditampilkan dalam waktu WIB.</p>
     </div>
 
     {{-- Job Cards Grid --}}
@@ -64,14 +64,14 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5" />
                                 </svg>
-                                Tutup {{ $jobPosting->deadline->timezone('Asia/Jakarta')->format('d M Y') }} ({{ $daysLeft }} hari lagi)
+                                Tutup {{ $jobPosting->deadline->timezone('Asia/Jakarta')->translatedFormat('d M Y') }} ({{ $daysLeft }} hari lagi)
                             </span>
                         @else
                             <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#D2F0E4] text-[#06614B]">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5" />
                                 </svg>
-                                Tutup {{ $jobPosting->deadline->timezone('Asia/Jakarta')->format('d M Y') }}
+                                Tutup {{ $jobPosting->deadline->timezone('Asia/Jakarta')->translatedFormat('d M Y') }}
                             </span>
                         @endif
                     </div>

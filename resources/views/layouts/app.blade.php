@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="id">
 <head>
     {{-- META & TITLE --}}
     <meta charset="utf-8">
@@ -224,7 +224,7 @@
              style="border-bottom:1px solid #E3DDD1; background:#FFFDFA;">
             @if(auth()->user()?->role === 'hrd')
                 <a href="{{ route('dashboard.hrd') }}" class="px-3 py-1.5 rounded-md whitespace-nowrap font-medium {{ request()->routeIs('dashboard.hrd') ? 'text-white' : 'text-[#536961]' }}" style="{{ request()->routeIs('dashboard.hrd') ? 'background:#06614B;' : 'background:#FAF6EE; border:1px solid #E3DDD1;' }}">Dasbor</a>
-                <a href="{{ route('job_postings.review') }}" class="px-3 py-1.5 rounded-md whitespace-nowrap font-medium {{ request()->routeIs('job_postings.review') ? 'text-white' : 'text-[#536961]' }}" style="{{ request()->routeIs('job_postings.review') ? 'background:#06614B;' : 'background:#FAF6EE; border:1px solid #E3DDD1;' }}">Review</a>
+                <a href="{{ route('job_postings.review') }}" class="px-3 py-1.5 rounded-md whitespace-nowrap font-medium {{ request()->routeIs('job_postings.review') ? 'text-white' : 'text-[#536961]' }}" style="{{ request()->routeIs('job_postings.review') ? 'background:#06614B;' : 'background:#FAF6EE; border:1px solid #E3DDD1;' }}">Tinjauan</a>
                 <a href="{{ route('job-postings.index') }}" class="px-3 py-1.5 rounded-md whitespace-nowrap font-medium {{ request()->routeIs('job-postings.*') ? 'text-white' : 'text-[#536961]' }}" style="{{ request()->routeIs('job-postings.*') ? 'background:#06614B;' : 'background:#FAF6EE; border:1px solid #E3DDD1;' }}">Lowongan</a>
                 <a href="{{ route('hrd.applications.index') }}" class="px-3 py-1.5 rounded-md whitespace-nowrap font-medium {{ request()->routeIs('hrd.applications.*') ? 'text-white' : 'text-[#536961]' }}" style="{{ request()->routeIs('hrd.applications.*') ? 'background:#06614B;' : 'background:#FAF6EE; border:1px solid #E3DDD1;' }}">Kandidat</a>
                 <a href="{{ route('hrd.interviews.index') }}" class="px-3 py-1.5 rounded-md whitespace-nowrap font-medium {{ request()->routeIs('hrd.interviews.*') ? 'text-white' : 'text-[#536961]' }}" style="{{ request()->routeIs('hrd.interviews.*') ? 'background:#06614B;' : 'background:#FAF6EE; border:1px solid #E3DDD1;' }}">Wawancara</a>

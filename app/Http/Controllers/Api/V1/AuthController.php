@@ -39,14 +39,14 @@ class AuthController extends Controller
         $throttleKey = 'api-login|' . strtolower($validated['email']) . '|' . $request->ip();
 
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
-            abort(429, 'Too many API login attempts.');
+            abort(429, 'Terlalu banyak percobaan masuk ke API.');
         }
 
         if (! Auth::attempt($validated)) {
             RateLimiter::hit($throttleKey, 300);
 
             return response()->json([
-                'message' => 'Invalid credentials.',
+                'message' => 'Email atau kata sandi tidak valid.',
             ], 401);
         }
 
@@ -64,7 +64,7 @@ class AuthController extends Controller
         $token = $user->createToken('api-token')->plainTextToken;
 
         return response()->json([
-            'message' => 'Login successful.',
+            'message' => 'Berhasil masuk.',
             'token' => $token,
             'user' => $this->userPayload($user),
         ], 200);
@@ -75,7 +75,7 @@ class AuthController extends Controller
         $request->user()->tokens()->delete();
 
         return response()->json([
-            'message' => 'Logged out successfully.',
+            'message' => 'Berhasil keluar.',
         ]);
     }
 
@@ -98,7 +98,7 @@ class AuthController extends Controller
         $token = $user->createToken('api-token')->plainTextToken;
 
         return response()->json([
-            'message' => 'User registered successfully.',
+            'message' => 'Akun berhasil didaftarkan.',
             'token' => $token,
             'user' => $this->userPayload($user),
         ], 201);

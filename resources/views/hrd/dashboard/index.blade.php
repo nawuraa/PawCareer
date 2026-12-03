@@ -18,7 +18,7 @@
         <div class="bg-[#FFFDFA] border border-[#E3DDD1] rounded-2xl p-5 shadow-soft relative">
             <p class="text-xs font-medium text-[#536961] mb-2">Pengajuan menunggu</p>
             <p class="font-display text-3xl font-bold text-[#0E271F] mb-1.5">{{ $metrics['pending_requisitions'] }}</p>
-            <p class="text-[11px] text-[#536961]">Target review &le; 2 hari kerja</p>
+            <p class="text-[11px] text-[#536961]">Target peninjauan &le; 2 hari kerja</p>
             <div class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-[#FFEBD2] text-[#F09A53] flex items-center justify-center">
                 <i class="ph ph-clipboard-text text-lg"></i>
             </div>
@@ -191,7 +191,7 @@
 
             <a href="{{ route('job_postings.review') }}"
                class="mt-6 w-full py-2.5 px-4 rounded-xl bg-[#D2F0E4] hover:bg-[#B8E8D4] text-[#06614B] text-xs font-bold text-center transition-colors block">
-                Review pengajuan
+                Tinjau pengajuan
             </a>
         </div>
 
@@ -240,7 +240,7 @@
             <div class="space-y-3.5 text-xs">
                 <div class="flex items-center justify-between gap-3">
                     <span class="flex items-center gap-2 text-[#536961]">
-                        <i class="ph ph-clock text-sm"></i> Median review pengajuan
+                        <i class="ph ph-clock text-sm"></i> Median waktu peninjauan pengajuan
                     </span>
                     <div class="text-right shrink-0">
                         <p class="font-bold text-[#0E271F]">1,5 hari</p>

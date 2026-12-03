@@ -76,7 +76,7 @@
 
                             {{-- Dikirim --}}
                             <td class="px-5 py-4 whitespace-nowrap text-[#536961]">
-                                {{ $application->submitted_at->timezone('Asia/Jakarta')->format('d M Y, H.i') }} WIB
+                                {{ $application->submitted_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H.i') }} WIB
                             </td>
 
                             {{-- Status badge --}}
@@ -84,7 +84,7 @@
                                 @php
                                     $statusMap = [
                                         'submitted'       => ['label' => 'Diajukan',         'text' => '#225984', 'bg' => '#DBEEFE'],
-                                        'screening_passed'=> ['label' => 'Direview',          'text' => '#00655C', 'bg' => '#CBF1EB'],
+                                        'screening_passed'=> ['label' => 'Ditinjau',          'text' => '#00655C', 'bg' => '#CBF1EB'],
                                         'interview'       => ['label' => 'Wawancara',         'text' => '#915200', 'bg' => '#FFECC9'],
                                         'accepted'        => ['label' => 'Diterima',          'text' => '#00682A', 'bg' => '#CCF4D3'],
                                         'screening_failed'=> ['label' => 'Ditolak Berkas',    'text' => '#B2354A', 'bg' => '#FFE2E4'],
@@ -143,8 +143,8 @@
                                         @foreach ($application->interviews as $interview)
                                             <div class="rounded-xl border border-[#E3DDD1] bg-[#FAF6EE] px-3 py-2 text-xs text-[#536961]">
                                                 <p class="font-medium text-[#0E271F]">{{ $interview->interviewer->name }}</p>
-                                                <p>{{ $interview->scheduled_at->timezone('Asia/Jakarta')->format('d M Y, H.i') }} WIB</p>
-                                                <p class="text-[#06614B]">{{ ucfirst($interview->status) }}</p>
+                                                <p>{{ $interview->scheduled_at->timezone('Asia/Jakarta')->translatedFormat('d M Y, H.i') }} WIB</p>
+                                                <p class="text-[#06614B]">{{ ['scheduled' => 'Terjadwal', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan'][$interview->status] ?? ucfirst($interview->status) }}</p>
                                             </div>
                                         @endforeach
 
@@ -197,7 +197,7 @@
                                             {{ $r['label'] }}
                                         </span>
                                         @if ($application->hiringDecision->start_date)
-                                            <p class="text-xs text-[#536961]">Mulai: {{ $application->hiringDecision->start_date->format('d M Y') }}</p>
+                                            <p class="text-xs text-[#536961]">Mulai: {{ $application->hiringDecision->start_date->translatedFormat('d M Y') }}</p>
                                         @endif
                                         @if ($application->hiringDecision->note)
                                             <p class="text-xs text-[#536961]">{{ $application->hiringDecision->note }}</p>

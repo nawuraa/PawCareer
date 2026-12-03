@@ -22,7 +22,7 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
                 <span class="inline-block text-[11px] font-bold text-[#06614B] tracking-wider uppercase mb-1">
-                    Soft Delete · Retensi 30 Hari
+                    Penghapusan Sementara · Retensi 30 Hari
                 </span>
                 <h1 class="text-2xl sm:text-3xl font-bold text-[#0E271F] tracking-tight font-[Bricolage_Grotesque,sans-serif]">
                     Tempat Sampah
@@ -33,7 +33,7 @@
             </div>
 
             <div class="text-xs text-[#536961] bg-[#FFFDFA] border border-[#E3DDD1] px-3.5 py-2 rounded-lg shrink-0">
-                Total item tersimpan: <strong class="text-[#0E271F]">{{ $trashedRequisitions->count() }}</strong>
+                Total pengajuan tersimpan: <strong class="text-[#0E271F]">{{ $trashedRequisitions->count() }}</strong>
             </div>
         </div>
     </div>

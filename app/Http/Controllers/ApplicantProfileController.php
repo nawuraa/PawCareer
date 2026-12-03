@@ -35,6 +35,6 @@ class ApplicantProfileController extends Controller
             $validated
         );
 
-        return redirect()->route('applicant.profile.edit')->with('success', 'Applicant profile updated.');
+        return redirect()->route('applicant.profile.edit')->with('success', 'Profil pelamar berhasil diperbarui.');
     }
 }

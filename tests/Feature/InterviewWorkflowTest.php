@@ -25,7 +25,7 @@ class InterviewWorkflowTest extends TestCase
         $this->actingAs($hrd)
             ->get(route('hrd.applications.index'))
             ->assertOk()
-            ->assertSee('Schedule interview')
+            ->assertSee('Jadwalkan Wawancara')
             ->assertSee('Assigned Interviewer');
 
         $this->post(route('hrd.applications.interviews.store', $application), [
@@ -59,7 +59,7 @@ class InterviewWorkflowTest extends TestCase
         $this->actingAs($applicant)
             ->get(route('applications.index'))
             ->assertOk()
-            ->assertSee($interview->scheduled_at->timezone('Asia/Jakarta')->format('d-m-Y H:i'));
+            ->assertSee($interview->scheduled_at->timezone('Asia/Jakarta')->translatedFormat('D, j M Y · H.i'));
     }
 
     public function test_hrd_can_only_schedule_passed_applicants_and_must_choose_an_hrd_and_future_time(): void
@@ -106,7 +106,7 @@ class InterviewWorkflowTest extends TestCase
         $this->actingAs($otherHrd)
             ->get(route('hrd.interviews.index'))
             ->assertOk()
-            ->assertSee('No interviews are assigned to you.');
+            ->assertSee('Belum ada wawancara yang ditugaskan.');
 
         $this->put(route('hrd.interviews.evaluation.update', $interview), [
             'score' => 80,

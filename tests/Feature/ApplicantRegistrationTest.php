@@ -33,7 +33,7 @@ class ApplicantRegistrationTest extends TestCase
     {
         $this->get(route('register'))
             ->assertOk()
-            ->assertSee('Create your account')
+            ->assertSee('Buat akun pelamar')
             ->assertSee('password_confirmation');
 
         $this->from(route('register'))
