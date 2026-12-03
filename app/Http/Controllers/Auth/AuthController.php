@@ -47,6 +47,16 @@ class AuthController extends Controller
             ])->onlyInput('email');
         }
 
+        if (! $request->user()->is_active) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return back()->withErrors([
+                'email' => 'Akun Anda telah dinonaktifkan. Silakan hubungi HRD.',
+            ])->onlyInput('email');
+        }
+
         RateLimiter::clear($throttleKey);
         $request->session()->regenerate();
 
@@ -77,6 +87,7 @@ class AuthController extends Controller
             'password' => Hash::make($validated['password']),
             'role' => 'applicant',
             'division_id' => null,
+            'is_active' => true,
         ]);
 
         return redirect()

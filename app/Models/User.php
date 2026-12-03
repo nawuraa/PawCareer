@@ -24,6 +24,7 @@ class User extends Authenticatable
         'password',
         'role',
         'division_id',
+        'is_active',
     ];
 
     /**
@@ -77,6 +78,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'division_id' => 'integer',
+            'is_active' => 'boolean',
         ];
     }
 }

@@ -12,6 +12,7 @@ use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\InterviewController;
 use App\Http\Controllers\HiringDecisionController;
+use App\Http\Controllers\HrdUserController;
 use App\Http\Controllers\JobPostingController;
 use App\Http\Controllers\PositionController;
 use App\Http\Controllers\RequisitionController;
@@ -54,14 +55,20 @@ Route::middleware(['auth', 'prevent-back-history'])->group(function () {
         });
         Route::get('/hrd/dashboard', [DashboardController::class, 'hrd'])->name('dashboard.hrd');
         Route::get('/hrd/employees', [DashboardController::class, 'hrdEmployees'])->name('hrd.employees.index');
-        Route::get('/hrd/users', [DashboardController::class, 'hrdUsers'])->name('hrd.users.index');
+        Route::get('/hrd/users', [HrdUserController::class, 'index'])->name('hrd.users.index');
+        Route::get('/hrd/users/create', [HrdUserController::class, 'create'])->name('hrd.users.create');
+        Route::post('/hrd/users', [HrdUserController::class, 'store'])->name('hrd.users.store');
+        Route::get('/hrd/users/{user}/edit', [HrdUserController::class, 'edit'])->name('hrd.users.edit');
+        Route::put('/hrd/users/{user}', [HrdUserController::class, 'update'])->name('hrd.users.update');
+        Route::patch('/hrd/users/{user}/reset-password', [HrdUserController::class, 'resetPassword'])->name('hrd.users.reset-password');
+        Route::patch('/hrd/users/{user}/toggle-status', [HrdUserController::class, 'toggleStatus'])->name('hrd.users.toggle-status');
         Route::get('/hrd/status-histories', [DashboardController::class, 'hrdStatusHistories'])->name('hrd.status_histories.index');
         Route::get('/hrd/reports', [DashboardController::class, 'hrdReports'])->name('hrd.reports.index');
         Route::get('/hrd/reports/export', [DashboardController::class, 'hrdReportsExport'])->name('hrd.reports.export');
         Route::get('/hrd/trash', [DashboardController::class, 'hrdTrash'])->name('hrd.trash.index');
 
         Route::resource('divisions', DivisionController::class)->except(['show']);
-        Route::resource('positions', PositionController::class)->except(['show']);
+        Route::get('/hrd/positions', [PositionController::class, 'index'])->name('hrd.positions.index');
 
         Route::get('/job-postings/review', [JobPostingController::class, 'indexReview'])->name('job_postings.review');
         Route::post('/job-postings/review/{requisition}', [JobPostingController::class, 'processReview'])->name('job_postings.process_review');
@@ -92,6 +99,7 @@ Route::middleware(['auth', 'prevent-back-history'])->group(function () {
         Route::post('/trash/requisitions/{id}/restore', [TrashController::class, 'restoreRequisition'])->name('trash.requisitions.restore');
 
         Route::prefix('manager')->group(function () {
+            Route::resource('positions', PositionController::class)->except(['show']);
             Route::resource('requisitions', RequisitionController::class)->except(['show']);
         });
 

@@ -23,6 +23,7 @@ class AuthController extends Controller
             'email',
             'role',
             'division_id',
+            'is_active',
             'created_at',
             'updated_at',
         ]);
@@ -52,6 +53,14 @@ class AuthController extends Controller
         RateLimiter::clear($throttleKey);
 
         $user = Auth::user();
+        if (! $user->is_active) {
+            Auth::logout();
+
+            return response()->json([
+                'message' => 'Akun Anda telah dinonaktifkan.',
+            ], 403);
+        }
+
         $token = $user->createToken('api-token')->plainTextToken;
 
         return response()->json([

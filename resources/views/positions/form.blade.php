@@ -64,25 +64,17 @@
                     <p class="text-xs text-[#536961] mt-0.5">Tentukan divisi induk serta nama posisi yang akan digunakan pada pengajuan rekrutmen.</p>
                 </div>
 
-                {{-- FIELD: DIVISION --}}
+                {{-- FIELD: DIVISION (READ-ONLY) --}}
                 <div>
-                    <label for="division_id" class="block text-xs font-semibold text-[#0E271F] mb-2">
-                        Divisi <span class="text-[#D33B36]">*</span>
+                    <label class="block text-xs font-semibold text-[#0E271F] mb-2">
+                        Divisi
                     </label>
-                    <select id="division_id"
-                            name="division_id"
-                            required
-                            class="w-full px-3.5 py-2.5 text-sm text-[#0E271F] bg-[#FFFDFA] border {{ $errors->has('division_id') ? 'border-[#D33B36] focus:border-[#D33B36]' : 'border-[#DDD7C9] focus:border-[#06614B]' }} rounded-xl outline-none focus:ring-2 focus:ring-[#06614B]/20 transition">
-                        <option value="" disabled {{ old('division_id', $position->division_id ?? '') ? '' : 'selected' }}>Pilih divisi tujuan...</option>
-                        @foreach ($divisions as $division)
-                            <option value="{{ $division->id }}" @selected(old('division_id', $position->division_id ?? '') == $division->id)>
-                                {{ $division->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('division_id')
-                        <p class="mt-1.5 text-xs font-medium text-[#B32322]">{{ $message }}</p>
-                    @enderror
+                    <input type="text"
+                           value="{{ $division->name ?? auth()->user()?->division?->name ?? '-' }}"
+                           disabled
+                           readonly
+                           class="w-full px-3.5 py-2.5 text-sm text-[#536961] bg-[#FAF6EE] border border-[#E3DDD1] rounded-xl cursor-not-allowed">
+                    <p class="mt-1.5 text-xs text-[#536961]">Posisi otomatis terhubung dengan divisi Anda.</p>
                 </div>
 
                 {{-- FIELD: POSITION NAME --}}

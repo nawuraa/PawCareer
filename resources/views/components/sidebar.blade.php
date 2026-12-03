@@ -159,13 +159,23 @@
             <div>
                 <p class="px-3.5 mb-1.5 text-[10px] font-semibold uppercase tracking-widest" style="color:#95AB9E;">Pengelolaan</p>
                 <div class="space-y-1">
-                    <a href="{{ route('divisions.index') }}" class="{{ $navItem(request()->routeIs('divisions.*') || request()->routeIs('positions.*')) }}">
+                    <a href="{{ route('divisions.index') }}" class="{{ $navItem(request()->routeIs('divisions.*')) }}">
                         <span class="flex items-center gap-3 min-w-0">
                             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="shrink-0">
                                 <path d="M4 17V5a2 2 0 012-2h8a2 2 0 012 2v12M2 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                                 <path d="M8 7h4M8 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                             </svg>
-                            <span>Divisi &amp; Posisi</span>
+                            <span>Divisi</span>
+                        </span>
+                    </a>
+
+                    <a href="{{ route('hrd.positions.index') }}" class="{{ $navItem(request()->routeIs('hrd.positions.*')) }}">
+                        <span class="flex items-center gap-3 min-w-0">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="shrink-0">
+                                <rect x="3" y="6" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M7 6V4.5A1.5 1.5 0 018.5 3h3A1.5 1.5 0 0113 4.5V6" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            <span>Daftar Posisi</span>
                         </span>
                     </a>
 
@@ -250,6 +260,16 @@
                             <rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
                         </svg>
                         <span>Dasbor</span>
+                    </span>
+                </a>
+
+                <a href="{{ route('positions.index') }}" class="{{ $navItem(request()->routeIs('positions.*')) }}">
+                    <span class="flex items-center gap-3 min-w-0">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="shrink-0">
+                            <rect x="3" y="6" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M7 6V4.5A1.5 1.5 0 018.5 3h3A1.5 1.5 0 0113 4.5V6" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Posisi</span>
                     </span>
                 </a>
 
