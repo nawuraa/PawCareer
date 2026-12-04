@@ -4,8 +4,8 @@
 
 @section('content')
     <span class="eyebrow">Lupa kata sandi</span>
-    <h2>Atur ulang kata sandi</h2>
-    <p class="intro">Masukkan email akun Anda. Kami akan mengirimkan tautan untuk membuat kata sandi baru.</p>
+    <h2>Cek akun Anda</h2>
+    <p class="intro">Masukkan alamat email akun yang terdaftar untuk langsung mengatur ulang kata sandi di halaman ini.</p>
 
     @if (session('status'))
         <p class="alert" role="status">{{ session('status') }}</p>
@@ -21,7 +21,7 @@
             <input id="email" name="email" type="email" autocomplete="email" value="{{ old('email') }}" placeholder="nama@email.com" required autofocus>
         </div>
 
-        <button class="submit" type="submit">Kirim tautan atur ulang</button>
+        <button class="submit" type="submit">Periksa akun &amp; lanjutkan</button>
     </form>
 
     <p class="switch">Ingat kata sandi Anda? <a href="{{ route('login') }}">Kembali ke halaman masuk</a></p>
