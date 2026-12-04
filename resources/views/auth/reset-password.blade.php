@@ -5,8 +5,11 @@
 @section('content')
     <span class="eyebrow">Kata sandi baru</span>
     <h2>Buat kata sandi baru</h2>
-    <p class="intro">Gunakan minimal 8 karakter. Setelah berhasil, Anda dapat masuk dengan kata sandi baru.</p>
+    <p class="intro">Masukkan kata sandi baru minimal 8 karakter untuk akun Anda.</p>
 
+    @if (session('status'))
+        <p class="alert" role="status">{{ session('status') }}</p>
+    @endif
     @if ($errors->any())
         <p class="alert" role="alert">{{ $errors->first() }}</p>
     @endif
@@ -16,22 +19,22 @@
         <input type="hidden" name="token" value="{{ $token }}">
 
         <div class="field">
-            <label for="email">Alamat email</label>
-            <input id="email" name="email" type="email" autocomplete="email" value="{{ old('email', $email) }}" required>
+            <label for="email">Akun terdaftar</label>
+            <input id="email" name="email" type="email" autocomplete="email" value="{{ old('email', $email) }}" readonly style="background-color:#F2ECE1; cursor:not-allowed;" required>
         </div>
 
         <div class="field">
             <label for="password">Kata sandi baru</label>
-            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" required autofocus>
+            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" minlength="8" required autofocus>
         </div>
 
         <div class="field">
             <label for="password_confirmation">Konfirmasi kata sandi baru</label>
-            <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Ulangi kata sandi baru" required>
+            <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" placeholder="Ulangi kata sandi baru" minlength="8" required>
         </div>
 
         <button class="submit" type="submit">Simpan kata sandi baru</button>
     </form>
 
-    <p class="switch"><a href="{{ route('login') }}">Kembali ke halaman masuk</a></p>
+    <p class="switch"><a href="{{ route('password.request') }}">Gunakan email lain</a> · <a href="{{ route('login') }}">Halaman masuk</a></p>
 @endsection
