@@ -11,6 +11,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(InitialSuperAdminSeeder::class);
         $this->call(InitialHrdSeeder::class);
         $this->call(DivisionSeeder::class);
         $this->call(PositionSeeder::class);

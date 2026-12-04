@@ -262,4 +262,36 @@ class DashboardController extends Controller
 
         return view('applicant.notifications.index', compact('notifications'));
     }
+
+    public function superAdmin()
+    {
+        $metrics = [
+            'total_users'    => User::count(),
+            'internal_users' => User::whereIn('role', ['super_admin', 'hrd', 'division_manager'])->count(),
+            'inactive_users' => User::where('is_active', false)->count(),
+            'audit_logs'     => StatusHistory::count(),
+        ];
+
+        $recentUsers = User::with('division')
+            ->latest()
+            ->take(5)
+            ->get();
+
+        $recentHistories = StatusHistory::with(['changer', 'subject'])
+            ->orderByDesc('created_at')
+            ->take(6)
+            ->get();
+
+        return view('super_admin.dashboard.index', compact('metrics', 'recentUsers', 'recentHistories'));
+    }
+
+    public function superAdminAudit()
+    {
+        $histories = StatusHistory::with(['changer', 'subject'])
+            ->orderByDesc('created_at')
+            ->take(100)
+            ->get();
+
+        return view('super_admin.audit.index', compact('histories'));
+    }
 }

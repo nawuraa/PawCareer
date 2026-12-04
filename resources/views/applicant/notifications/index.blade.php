@@ -9,7 +9,9 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
             <p class="text-xs font-semibold uppercase tracking-widest text-[#06614B] mb-1">
-                @if (auth()->user()->role === 'hrd')
+                @if (auth()->user()->role === 'super_admin')
+                    PORTAL SUPER ADMIN
+                @elseif (auth()->user()->role === 'hrd')
                     PORTAL HRD
                 @elseif (auth()->user()->role === 'division_manager')
                     PORTAL MANAJER DIVISI
