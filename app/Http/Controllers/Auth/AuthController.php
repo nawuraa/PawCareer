@@ -99,6 +99,7 @@ class AuthController extends Controller
     private function destinationFor(User $user): string
     {
         return match ($user->role) {
+            'super_admin' => route('dashboard.super_admin'),
             'hrd' => route('dashboard.hrd'),
             'division_manager' => route('dashboard.manager'),
             default => route('dashboard.applicant'),

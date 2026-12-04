@@ -222,7 +222,11 @@
         {{-- ── MOBILE NAV STRIP ── --}}
         <nav class="flex lg:hidden items-center gap-1.5 overflow-x-auto px-5 py-2.5 text-xs"
              style="border-bottom:1px solid #E3DDD1; background:#FFFDFA;">
-            @if(auth()->user()?->role === 'hrd')
+            @if(auth()->user()?->role === 'super_admin')
+                <a href="{{ route('dashboard.super_admin') }}" class="px-3 py-1.5 rounded-md whitespace-nowrap font-medium {{ request()->routeIs('dashboard.super_admin') ? 'text-white' : 'text-[#536961]' }}" style="{{ request()->routeIs('dashboard.super_admin') ? 'background:#06614B;' : 'background:#FAF6EE; border:1px solid #E3DDD1;' }}">Dasbor</a>
+                <a href="{{ route('super_admin.users.index') }}" class="px-3 py-1.5 rounded-md whitespace-nowrap font-medium {{ request()->routeIs('super_admin.users.*') ? 'text-white' : 'text-[#536961]' }}" style="{{ request()->routeIs('super_admin.users.*') ? 'background:#06614B;' : 'background:#FAF6EE; border:1px solid #E3DDD1;' }}">Akun Pengguna</a>
+                <a href="{{ route('super_admin.audit.index') }}" class="px-3 py-1.5 rounded-md whitespace-nowrap font-medium {{ request()->routeIs('super_admin.audit.*') ? 'text-white' : 'text-[#536961]' }}" style="{{ request()->routeIs('super_admin.audit.*') ? 'background:#06614B;' : 'background:#FAF6EE; border:1px solid #E3DDD1;' }}">Log Audit</a>
+            @elseif(auth()->user()?->role === 'hrd')
                 <a href="{{ route('dashboard.hrd') }}" class="px-3 py-1.5 rounded-md whitespace-nowrap font-medium {{ request()->routeIs('dashboard.hrd') ? 'text-white' : 'text-[#536961]' }}" style="{{ request()->routeIs('dashboard.hrd') ? 'background:#06614B;' : 'background:#FAF6EE; border:1px solid #E3DDD1;' }}">Dasbor</a>
                 <a href="{{ route('job_postings.review') }}" class="px-3 py-1.5 rounded-md whitespace-nowrap font-medium {{ request()->routeIs('job_postings.review') ? 'text-white' : 'text-[#536961]' }}" style="{{ request()->routeIs('job_postings.review') ? 'background:#06614B;' : 'background:#FAF6EE; border:1px solid #E3DDD1;' }}">Tinjauan</a>
                 <a href="{{ route('job-postings.index') }}" class="px-3 py-1.5 rounded-md whitespace-nowrap font-medium {{ request()->routeIs('job-postings.*') ? 'text-white' : 'text-[#536961]' }}" style="{{ request()->routeIs('job-postings.*') ? 'background:#06614B;' : 'background:#FAF6EE; border:1px solid #E3DDD1;' }}">Lowongan</a>

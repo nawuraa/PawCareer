@@ -17,6 +17,7 @@ use App\Http\Controllers\HrdUserController;
 use App\Http\Controllers\JobPostingController;
 use App\Http\Controllers\PositionController;
 use App\Http\Controllers\RequisitionController;
+use App\Http\Controllers\SuperAdminUserController;
 use App\Models\JobPosting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +34,7 @@ Route::get('/', function (Request $request) {
     }
 
     return match ($request->user()->role) {
+        'super_admin' => redirect()->route('dashboard.super_admin'),
         'hrd' => redirect()->route('dashboard.hrd'),
         'division_manager' => redirect()->route('dashboard.manager'),
         default => redirect()->route('dashboard.applicant'),
@@ -53,6 +55,19 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware(['auth', 'prevent-back-history'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // ================= Super Admin =================
+    Route::middleware('role:super_admin')->prefix('super-admin')->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'superAdmin'])->name('dashboard.super_admin');
+        Route::get('/users', [SuperAdminUserController::class, 'index'])->name('super_admin.users.index');
+        Route::get('/users/create', [SuperAdminUserController::class, 'create'])->name('super_admin.users.create');
+        Route::post('/users', [SuperAdminUserController::class, 'store'])->name('super_admin.users.store');
+        Route::get('/users/{user}/edit', [SuperAdminUserController::class, 'edit'])->name('super_admin.users.edit');
+        Route::put('/users/{user}', [SuperAdminUserController::class, 'update'])->name('super_admin.users.update');
+        Route::patch('/users/{user}/reset-password', [SuperAdminUserController::class, 'resetPassword'])->name('super_admin.users.reset-password');
+        Route::patch('/users/{user}/toggle-status', [SuperAdminUserController::class, 'toggleStatus'])->name('super_admin.users.toggle-status');
+        Route::get('/audit', [DashboardController::class, 'superAdminAudit'])->name('super_admin.audit.index');
+    });
 
     // ================= HRD =================
     Route::middleware('role:hrd')->group(function () {

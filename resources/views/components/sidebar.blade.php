@@ -50,7 +50,9 @@
         <p class="text-xs font-medium leading-tight" style="color:#95AB9E;">
             Portal
             <span class="font-bold" style="color:#F3EEE3;">
-                @if($role === 'hrd')
+                @if($role === 'super_admin')
+                    Super Admin
+                @elseif($role === 'hrd')
                     HRD
                 @elseif($role === 'division_manager')
                     Manajer Divisi
@@ -69,8 +71,52 @@
     {{-- ── 3. NAVIGATION MENU ── --}}
     <nav id="sidebar-nav" class="flex-1 overflow-y-auto mt-4 px-3 pb-4 space-y-5">
 
+        {{-- ════════════ SUPER ADMIN MENU ════════════ --}}
+        @if($role === 'super_admin')
+
+            <div>
+                <a href="{{ route('dashboard.super_admin') }}" class="{{ $navItem(request()->routeIs('dashboard.super_admin')) }}">
+                    <span class="flex items-center gap-3 min-w-0">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="shrink-0">
+                            <rect x="3" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="11" y="3" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="3" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                            <rect x="11" y="11" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                        <span>Dasbor</span>
+                    </span>
+                </a>
+            </div>
+
+            <div>
+                <p class="px-3.5 mb-1.5 text-[10px] font-semibold uppercase tracking-widest" style="color:#95AB9E;">Administrasi</p>
+                <div class="space-y-1">
+                    <a href="{{ route('super_admin.users.index') }}" class="{{ $navItem(request()->routeIs('super_admin.users.*')) }}">
+                        <span class="flex items-center gap-3 min-w-0">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="shrink-0">
+                                <circle cx="7.5" cy="7" r="2.8" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M2.5 16c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                <circle cx="14" cy="8" r="2" stroke="currentColor" stroke-width="1.4"/>
+                                <path d="M14 12.2c2 0 3.5 1.3 3.5 3.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                            </svg>
+                            <span>Akun Pengguna</span>
+                        </span>
+                    </a>
+
+                    <a href="{{ route('super_admin.audit.index') }}" class="{{ $navItem(request()->routeIs('super_admin.audit.*')) }}">
+                        <span class="flex items-center gap-3 min-w-0">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="shrink-0">
+                                <path d="M3.5 10a6.5 6.5 0 101.8-4.5M3.5 4v2.5H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 6.8V10l2.2 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <span>Log Audit</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
         {{-- ════════════ HRD MENU ════════════ --}}
-        @if($role === 'hrd')
+        @elseif($role === 'hrd')
 
             {{-- Main --}}
             <div>

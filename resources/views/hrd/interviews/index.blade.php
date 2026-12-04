@@ -32,6 +32,54 @@
         </div>
     @endif
 
+    {{-- Filter Khusus Lowongan & Skor Evaluasi --}}
+    <form method="GET" action="{{ route('hrd.interviews.index') }}"
+          class="mb-5 rounded-2xl border border-[#E3DDD1] bg-[#FFFDFA] p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        @if ($onlyThreshold)
+            <input type="hidden" name="top_score" value="1">
+        @endif
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-wrap">
+            <div class="flex items-center gap-2">
+                <label for="filter_job_posting_id" class="text-xs font-semibold text-[#536961] whitespace-nowrap">Lowongan:</label>
+                <select id="filter_job_posting_id" name="job_posting_id" onchange="this.form.submit()"
+                        class="rounded-xl border border-[#DDD7C9] bg-[#FAF6EE] px-3.5 py-2 text-xs font-medium text-[#0E271F] focus:bg-[#FFFDFA] focus:border-[#06614B] focus:outline-none">
+                    <option value="">Semua Lowongan</option>
+                    @foreach ($jobPostings as $jp)
+                        <option value="{{ $jp->id }}" @selected((int) $selectedJobPostingId === (int) $jp->id)>
+                            {{ $jp->title }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <button type="submit" name="top_score" value="{{ $onlyThreshold ? '0' : '1' }}"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer {{ $onlyThreshold ? 'bg-[#06614B] text-[#FCF8F0]' : 'bg-[#FAF6EE] text-[#0E271F] border border-[#DDD7C9] hover:bg-[#D2F0E4] hover:text-[#06614B]' }}">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h14.25M3 9h9.75M3 13.5h5.25m5.25-.75L17.25 9m0 0L21 12.75M17.25 9v12"/>
+                </svg>
+                <span>Urutkan Skor Tertinggi (&ge; {{ $threshold }}) per Lowongan</span>
+                @if ($onlyThreshold)
+                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F09A53] text-[#401F0A]">Aktif</span>
+                @endif
+            </button>
+
+            @if ($selectedJobPostingId || $onlyThreshold)
+                <a href="{{ route('hrd.interviews.index') }}"
+                   class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-semibold text-[#536961] hover:text-[#0E271F] hover:bg-[#FAF6EE] transition-colors">
+                    Reset Filter
+                </a>
+            @endif
+        </div>
+
+        <div class="text-xs text-[#536961]">
+            @if ($onlyThreshold)
+                Menampilkan <strong class="text-[#06614B]">{{ $interviews->count() }}</strong> evaluasi dengan skor &ge; {{ $threshold }}
+            @else
+                Total <strong class="text-[#0E271F]">{{ $interviews->count() }}</strong> jadwal wawancara
+            @endif
+        </div>
+    </form>
+
     {{-- Table Card --}}
     <div class="rounded-2xl border border-[#E3DDD1] bg-[#FFFDFA] shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
@@ -46,10 +94,16 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-[#E3DDD1]">
+                    @php
+                        $rankPerJob = [];
+                    @endphp
                     @forelse ($interviews as $interview)
                         @php
                             $applicant = $interview->application->applicant;
                             $initials  = collect(explode(' ', $applicant->name))->map(fn($w) => strtoupper($w[0] ?? ''))->take(2)->implode('');
+                            $jobId = $interview->application->job_posting_id;
+                            $rankPerJob[$jobId] = ($rankPerJob[$jobId] ?? 0) + 1;
+                            $currentRank = $rankPerJob[$jobId];
 
                             $scheduledAt = $interview->scheduled_at->timezone('Asia/Jakarta');
                             $days = ['Sun'=>'Min','Mon'=>'Sen','Tue'=>'Sel','Wed'=>'Rab','Thu'=>'Kam','Fri'=>'Jum','Sat'=>'Sab'];
@@ -69,6 +123,12 @@
                             {{-- Pelamar --}}
                             <td class="px-5 py-4">
                                 <div class="flex items-center gap-3">
+                                    @if ($onlyThreshold)
+                                        <span class="inline-flex h-7 min-w-[28px] px-1.5 shrink-0 items-center justify-center rounded-full text-xs font-extrabold {{ $currentRank === 1 ? 'bg-[#F09A53] text-[#401F0A]' : 'bg-[#D2F0E4] text-[#06614B]' }}"
+                                              title="Peringkat #{{ $currentRank }} di lowongan ini">
+                                            #{{ $currentRank }}
+                                        </span>
+                                    @endif
                                     <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D2F0E4] text-sm font-bold text-[#06614B]">
                                         {{ $initials }}
                                     </div>
@@ -119,7 +179,7 @@
                                     <div class="space-y-1.5">
                                         <div class="flex items-center gap-2">
                                             <span class="text-xs font-semibold text-[#536961]">Skor:</span>
-                                            <span class="inline-flex items-center rounded-full bg-[#D2F0E4] px-2.5 py-0.5 text-xs font-bold text-[#06614B]">
+                                            <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold {{ ! is_null($interview->score) && $interview->score >= $threshold ? 'bg-[#CCF4D3] text-[#00682A]' : (! is_null($interview->score) ? 'bg-[#FFE2DD] text-[#B32322]' : 'bg-[#D2F0E4] text-[#06614B]') }}">
                                                 {{ $interview->score ?? '—' }}
                                             </span>
                                         </div>
