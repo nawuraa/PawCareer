@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Application;
 use App\Models\ApplicationNotification;
 use App\Models\Interview;
+use App\Models\JobPosting;
 use App\Models\StatusHistory;
 use App\Models\User;
 use Carbon\Carbon;
@@ -19,16 +20,42 @@ use Illuminate\View\View;
 
 class InterviewController extends Controller
 {
-    public function index(): View
+    private const EVALUATION_THRESHOLD = 78;
+
+    public function index(Request $request): View
     {
         Gate::authorize('viewAny', Interview::class);
 
+        $selectedJobPostingId = $request->integer('job_posting_id') ?: null;
+        $onlyThreshold = $request->boolean('top_score');
+        $threshold = self::EVALUATION_THRESHOLD;
+
         $interviews = Interview::query()
             ->with(['application.applicant', 'application.jobPosting', 'interviewer'])
+            ->when(
+                $selectedJobPostingId,
+                fn ($query) => $query->whereHas('application', fn ($q) => $q->where('job_posting_id', $selectedJobPostingId))
+            )
+            ->when(
+                $onlyThreshold,
+                fn ($query) => $query
+                    ->where('status', 'completed')
+                    ->where('score', '>=', $threshold)
+                    ->orderBy(
+                        Application::query()
+                            ->join('job_postings', 'job_postings.id', '=', 'applications.job_posting_id')
+                            ->whereColumn('applications.id', 'interviews.application_id')
+                            ->select('job_postings.title')
+                            ->limit(1)
+                    )
+                    ->orderByDesc('score')
+            )
             ->orderBy('scheduled_at')
             ->get();
 
-        return view('hrd.interviews.index', compact('interviews'));
+        $jobPostings = JobPosting::query()->orderBy('title')->get(['id', 'title']);
+
+        return view('hrd.interviews.index', compact('interviews', 'jobPostings', 'selectedJobPostingId', 'onlyThreshold', 'threshold'));
     }
 
     public function store(Request $request, Application $application): RedirectResponse

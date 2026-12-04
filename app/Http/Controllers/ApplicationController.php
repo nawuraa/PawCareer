@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Application;
 use App\Models\ApplicationNotification;
+use App\Models\Interview;
 use App\Models\JobPosting;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -19,12 +20,18 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class ApplicationController extends Controller
 {
     private const ACTIVE_STATUSES = ['submitted', 'screening_passed', 'interview'];
+    private const EVALUATION_THRESHOLD = 78;
 
-    public function index(): View
+    public function index(Request $request): View
     {
         Gate::authorize('viewAny', Application::class);
 
-        $applications = Application::query()
+        $isHrd = Auth::user()->role === 'hrd';
+        $selectedJobPostingId = $isHrd ? ($request->integer('job_posting_id') ?: null) : null;
+        $onlyThreshold = $isHrd && $request->boolean('top_score');
+        $threshold = self::EVALUATION_THRESHOLD;
+
+        $applicationsQuery = Application::query()
             ->with([
                 'jobPosting.requisition.position.division',
                 'applicant',
@@ -33,19 +40,47 @@ class ApplicationController extends Controller
                 'hiringDecision.decisionMaker',
             ])
             ->when(
-                Auth::user()->role === 'applicant',
+                ! $isHrd,
                 fn ($query) => $query->where('applicant_id', Auth::id())
             )
-            ->latest('submitted_at')
-            ->get();
+            ->when(
+                $isHrd && $selectedJobPostingId,
+                fn ($query) => $query->where('job_posting_id', $selectedJobPostingId)
+            )
+            ->when(
+                $isHrd && $onlyThreshold,
+                fn ($query) => $query
+                    ->whereHas('interviews', fn ($q) => $q
+                        ->where('status', 'completed')
+                        ->where('score', '>=', $threshold))
+                    ->orderBy(
+                        JobPosting::withTrashed()
+                            ->select('title')
+                            ->whereColumn('job_postings.id', 'applications.job_posting_id')
+                            ->limit(1)
+                    )
+                    ->orderByDesc(
+                        Interview::query()
+                            ->selectRaw('MAX(score)')
+                            ->whereColumn('interviews.application_id', 'applications.id')
+                            ->where('status', 'completed')
+                    )
+            )
+            ->latest('submitted_at');
 
-        $interviewers = Auth::user()->role === 'hrd'
+        $applications = $applicationsQuery->get();
+
+        $interviewers = $isHrd
             ? User::query()->where('role', 'hrd')->orderBy('name')->get()
             : collect();
 
+        $jobPostings = $isHrd
+            ? JobPosting::query()->orderBy('title')->get(['id', 'title'])
+            : collect();
+
         return view(
-            Auth::user()->role === 'hrd' ? 'hrd.applications.index' : 'applicant.applications.index',
-            compact('applications', 'interviewers')
+            $isHrd ? 'hrd.applications.index' : 'applicant.applications.index',
+            compact('applications', 'interviewers', 'jobPostings', 'selectedJobPostingId', 'onlyThreshold', 'threshold')
         );
     }
 
