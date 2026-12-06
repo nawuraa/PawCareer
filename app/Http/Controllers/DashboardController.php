@@ -7,6 +7,7 @@ use App\Models\Application;
 use App\Models\ApplicationNotification;
 use App\Models\Interview;
 use App\Models\JobPosting;
+use App\Models\PasswordResetRequest;
 use App\Models\Requisition;
 use App\Models\StatusHistory;
 use App\Models\User;
@@ -266,10 +267,11 @@ class DashboardController extends Controller
     public function superAdmin()
     {
         $metrics = [
-            'total_users'    => User::count(),
-            'internal_users' => User::whereIn('role', ['super_admin', 'hrd', 'division_manager'])->count(),
-            'inactive_users' => User::where('is_active', false)->count(),
-            'audit_logs'     => StatusHistory::count(),
+            'total_users'             => User::count(),
+            'internal_users'          => User::whereIn('role', ['super_admin', 'hrd', 'division_manager'])->count(),
+            'inactive_users'          => User::where('is_active', false)->count(),
+            'audit_logs'              => StatusHistory::count(),
+            'pending_password_resets' => PasswordResetRequest::where('status', 'pending')->count(),
         ];
 
         $recentUsers = User::with('division')

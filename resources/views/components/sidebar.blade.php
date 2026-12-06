@@ -23,6 +23,10 @@
     $hrdPendingAppCount = $role === 'hrd'
         ? \App\Models\Application::where('status', 'submitted')->count()
         : 0;
+
+    $superAdminPendingResetCount = $role === 'super_admin'
+        ? \App\Models\PasswordResetRequest::where('status', 'pending')->count()
+        : 0;
 @endphp
 
 <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 z-30"
@@ -101,6 +105,21 @@
                             </svg>
                             <span>Akun Pengguna</span>
                         </span>
+                    </a>
+
+                    <a href="{{ route('super_admin.password_resets.index') }}" class="{{ $navItem(request()->routeIs('super_admin.password_resets.*')) }}">
+                        <span class="flex items-center gap-3 min-w-0">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" class="shrink-0">
+                                <circle cx="7.5" cy="11.5" r="3" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M9.8 9.2L16 3m-2 2l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span>Reset Sandi</span>
+                        </span>
+                        @if($superAdminPendingResetCount > 0)
+                            <span class="min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0" style="background:#F09A53; color:#341A09;">
+                                {{ $superAdminPendingResetCount }}
+                            </span>
+                        @endif
                     </a>
 
                     <a href="{{ route('super_admin.audit.index') }}" class="{{ $navItem(request()->routeIs('super_admin.audit.*')) }}">

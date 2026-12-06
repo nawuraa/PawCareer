@@ -20,12 +20,13 @@
 
     @php
         $typeLabels = [
-            'Application' => 'Lamaran',
-            'Requisition' => 'Pengajuan',
-            'JobPosting'  => 'Lowongan',
-            'Interview'   => 'Wawancara',
-            'Division'    => 'Divisi',
-            'Position'    => 'Posisi',
+            'Application'          => 'Lamaran',
+            'Requisition'          => 'Pengajuan',
+            'JobPosting'           => 'Lowongan',
+            'Interview'            => 'Wawancara',
+            'Division'             => 'Divisi',
+            'Position'             => 'Posisi',
+            'PasswordResetRequest' => 'Reset Sandi',
         ];
         $statusLabels = [
             'submitted'        => 'Dikirim',
@@ -40,6 +41,8 @@
             'completed'        => 'Selesai',
             'open'             => 'Dibuka',
             'closed'           => 'Ditutup',
+            'pending'          => 'Menunggu',
+            'approved'         => 'Disetujui',
             'Diajukan'         => 'Diajukan',
             'Disetujui'        => 'Disetujui',
             'Ditolak'          => 'Ditolak',
@@ -60,7 +63,7 @@
                     class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer bg-[#06614B] text-[#FCF8F0]">
                 Semua
             </button>
-            @foreach(['Lamaran', 'Pengajuan', 'Lowongan', 'Wawancara', 'Divisi', 'Posisi'] as $pill)
+            @foreach(['Lamaran', 'Pengajuan', 'Lowongan', 'Wawancara', 'Divisi', 'Posisi', 'Reset Sandi'] as $pill)
                 <button type="button" data-type="{{ $pill }}"
                         class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer bg-[#FFFDFA] text-[#536961] border border-[#E3DDD1] hover:bg-[#F2ECE1]">
                     {{ $pill }}
@@ -99,6 +102,8 @@
                                 $subjectDetail = $h->subject->position->name ?? ('Pengajuan #' . $h->subject_id);
                             } elseif ($baseType === 'JobPosting' && $h->subject) {
                                 $subjectDetail = $h->subject->title ?? ('Lowongan #' . $h->subject_id);
+                            } elseif ($baseType === 'PasswordResetRequest' && $h->subject) {
+                                $subjectDetail = ($h->subject->user->name ?? 'Pengguna') . ' (' . ($h->subject->user->email ?? '-') . ')';
                             }
                         @endphp
                         <tr class="history-row hover:bg-[#FAF6EE]/70 transition-colors" data-type="{{ $objTypeLabel }}">

@@ -10,6 +10,9 @@
     @if (session('status'))
         <p class="alert" role="status">{{ session('status') }}</p>
     @endif
+    @if (session('status'))
+        <p class="alert" role="status">{{ session('status') }}</p>
+    @endif
     @if ($errors->any())
         <p class="alert" role="alert">{{ $errors->first() }}</p>
     @endif

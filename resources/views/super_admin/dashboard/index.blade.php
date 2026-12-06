@@ -30,6 +30,23 @@
         </a>
     </div>
 
+    {{-- Banner Permintaan Reset Sandi Menunggu --}}
+    @if (($metrics['pending_password_resets'] ?? 0) > 0)
+        <div class="mb-6 rounded-2xl border border-[#E1A035]/40 bg-[#FFECC9]/70 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-soft">
+            <div class="flex items-center gap-3 text-sm text-[#915200]">
+                <i class="ph ph-key text-xl shrink-0"></i>
+                <span>
+                    Ada <strong>{{ $metrics['pending_password_resets'] }}</strong> permintaan reset kata sandi yang menunggu persetujuan Anda.
+                </span>
+            </div>
+            <a href="{{ route('super_admin.password_resets.index') }}"
+               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#06614B] hover:bg-[#054D3B] text-[#FCF8F0] text-xs font-semibold transition-colors shrink-0 w-fit">
+                <span>Tinjau Permintaan</span>
+                <i class="ph ph-arrow-right"></i>
+            </a>
+        </div>
+    @endif
+
     {{-- 4 Kartu Metrik --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <div class="bg-[#FFFDFA] border border-[#E3DDD1] rounded-2xl p-5 shadow-soft relative">
