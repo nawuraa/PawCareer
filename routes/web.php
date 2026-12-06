@@ -56,7 +56,6 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', 'prevent-back-history'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // ================= Super Admin =================
     Route::middleware('role:super_admin')->prefix('super-admin')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'superAdmin'])->name('dashboard.super_admin');
         Route::get('/users', [SuperAdminUserController::class, 'index'])->name('super_admin.users.index');
