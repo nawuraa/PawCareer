@@ -5,7 +5,7 @@
 @section('content')
     <span class="eyebrow">Lupa kata sandi</span>
     <h2>Cek akun Anda</h2>
-    <p class="intro">Masukkan alamat email akun yang terdaftar untuk langsung mengatur ulang kata sandi di halaman ini.</p>
+    <p class="intro">Masukkan alamat email akun Anda. Pelamar memverifikasi nomor telepon profil untuk ganti sandi mandiri, sedangkan akun internal (HRD/Manajer) akan diteruskan ke Super Admin.</p>
 
     @if (session('status'))
         <p class="alert" role="status">{{ session('status') }}</p>

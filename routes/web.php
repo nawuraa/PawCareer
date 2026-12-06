@@ -17,6 +17,7 @@ use App\Http\Controllers\HrdUserController;
 use App\Http\Controllers\JobPostingController;
 use App\Http\Controllers\PositionController;
 use App\Http\Controllers\RequisitionController;
+use App\Http\Controllers\SuperAdminPasswordResetController;
 use App\Http\Controllers\SuperAdminUserController;
 use App\Models\JobPosting;
 use Illuminate\Http\Request;
@@ -49,6 +50,8 @@ Route::middleware('guest')->group(function () {
 
     Route::get('/forgot-password', [PasswordResetController::class, 'showLinkRequestForm'])->name('password.request');
     Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('/forgot-password/verify-phone', [PasswordResetController::class, 'showVerifyPhoneForm'])->name('password.verify_phone');
+    Route::post('/forgot-password/verify-phone', [PasswordResetController::class, 'verifyPhone'])->middleware('throttle:5,1')->name('password.verify_phone.post');
     Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
     Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
 });
@@ -65,6 +68,9 @@ Route::middleware(['auth', 'prevent-back-history'])->group(function () {
         Route::put('/users/{user}', [SuperAdminUserController::class, 'update'])->name('super_admin.users.update');
         Route::patch('/users/{user}/reset-password', [SuperAdminUserController::class, 'resetPassword'])->name('super_admin.users.reset-password');
         Route::patch('/users/{user}/toggle-status', [SuperAdminUserController::class, 'toggleStatus'])->name('super_admin.users.toggle-status');
+        Route::get('/password-resets', [SuperAdminPasswordResetController::class, 'index'])->name('super_admin.password_resets.index');
+        Route::post('/password-resets/{passwordResetRequest}/approve', [SuperAdminPasswordResetController::class, 'approve'])->name('super_admin.password_resets.approve');
+        Route::post('/password-resets/{passwordResetRequest}/reject', [SuperAdminPasswordResetController::class, 'reject'])->name('super_admin.password_resets.reject');
         Route::get('/audit', [DashboardController::class, 'superAdminAudit'])->name('super_admin.audit.index');
     });
 
